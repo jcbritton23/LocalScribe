@@ -8,9 +8,13 @@ I’m John Britton, a clinical psychology doctoral student. I built LocalScribe 
 - **Mac** · [Open the latest release](https://github.com/LocalScribe/localscribe-releases/releases/latest) and download the file ending in `.dmg` under Assets.
 - **Getting started** · [See examples and pricing](https://localscribe.co/) or visit the [support hub](https://localscribe.co/support-hub/).
 
-## What I built
+## What changed after clinicians tried it
 
-A short progress note and a school psychology report call for different kinds of writing. I built templates for both. You can start with a few observations from a session, choose a note format and review the draft alongside what you entered. For longer reports, you can bring in documents and give the model more time to work through the material.
+I beta-tested LocalScribe with nine clinicians and clinical trainees. A long report could take time to draft, and someone revising a report might only need to change one section. I added a queue for multiple drafts and a way to refine an existing report without starting over. LocalScribe has since reached more than 400 downloads across Windows and macOS.
+
+## Choosing a model for clinical writing
+
+I tested several models and fine-tuned two versions on fictional clinical data. Some capabilities improved, but the models also invented details much more often. For the app I shipped, I chose stronger base models, made the instructions adjustable and built in a way to retrieve relevant passages from the clinician’s documents to guide the draft.
 
 ## How it works
 
