@@ -1,0 +1,25 @@
+[[permission]]
+identifier = "allow-compliance-log"
+description = "Allows encrypted HIPAA compliance log (local-only audit vault) and compliance self-audit (residual scan, device fingerprint)."
+commands.allow = [
+  "compliance_log_unlock",
+  "compliance_log_autounlock",
+  "compliance_log_is_unlocked",
+  "compliance_log_append",
+  "compliance_log_list",
+  "compliance_log_integrity_check",
+  "compliance_log_get_archive_location",
+  "compliance_log_set_archive_location",
+  "compliance_log_clear",
+  "compliance_log_list_quarantine_backups",
+  "compliance_log_archive_quarantine_backups",
+  "compliance_log_inspect_quarantine_backups",
+  "compliance_log_merge_quarantine_backups",
+  "compliance_log_restore_quarantine_backups",
+  "compliance_log_open_quarantine_folder",
+  "compliance_log_reveal_quarantine_backup",
+  "compliance_log_delete_quarantine_backups",
+  "compliance_log_export_quarantine_backups",
+  "scan_for_residual_token",
+  "get_device_fingerprint"
+]

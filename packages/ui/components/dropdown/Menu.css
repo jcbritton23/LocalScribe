@@ -1,0 +1,136 @@
+/* Menu Component Styles */
+
+.menu {
+  position: relative;
+  display: inline-block;
+}
+
+.menu.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.menu-trigger-icon {
+  color: var(--text-muted, #6b7280);
+  transition: color 0.09s var(--ease-standard, ease-out);
+}
+
+.menu-trigger:hover .menu-trigger-icon {
+  color: var(--text, #1a1a1a);
+}
+
+.menu-items {
+  overflow-y: auto;
+  min-width: 160px;
+}
+
+.menu-item {
+  width: 100%;
+  padding: var(--space-md, 12px);
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.09s var(--ease-standard, ease-out);
+  position: relative;
+  border-bottom: var(--border-input, 1px solid rgba(0,0,0,0.05));
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-item:hover:not(.disabled) {
+  background: var(--btn-bg-hover, rgba(59, 130, 246, 0.1));
+  transform: translateY(-1px);
+}
+
+.menu-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.menu-item.disabled:hover {
+  background: transparent;
+  transform: none;
+}
+
+.menu-item-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm, 8px);
+  width: 100%;
+}
+
+.menu-item-icon {
+  flex-shrink: 0;
+  color: var(--text-muted, #6b7280);
+}
+
+.menu-item-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.menu-item-label {
+  display: block;
+  font-weight: inherit;
+  color: var(--text, #1a1a1a);
+}
+
+.menu-item-description {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.menu-item-badge {
+  padding: 2px var(--space-xs, 4px);
+  background: var(--pill-bg, rgba(59, 130, 246, 0.1));
+  color: var(--accent, #3b82f6);
+  border-radius: var(--radius-pill, 9999px);
+  font-size: 11px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Focus styles */
+.menu-item:focus {
+  outline: none;
+  background: var(--btn-bg-focus, rgba(59, 130, 246, 0.15));
+}
+
+.menu-item:focus:not(.disabled) {
+  box-shadow: 0 0 0 2px var(--accent, #3b82f6);
+}
+
+/* Danger styling for destructive actions */
+.menu-item.danger {
+  color: var(--error, #ef4444);
+}
+
+.menu-item.danger .menu-item-icon {
+  color: var(--error, #ef4444);
+}
+
+.menu-item.danger:hover:not(.disabled) {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .menu-trigger-icon {
+    transition: none;
+  }
+
+  .menu-item {
+    transition: none;
+  }
+
+  .menu-item:hover:not(.disabled) {
+    transform: none;
+  }
+}

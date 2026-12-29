@@ -1,0 +1,6 @@
+[[permission]]
+identifier = "allow-microphone"
+description = "Allows access to the microphone for media capture."
+commands.allow = [
+    "media:record_audio"
+]

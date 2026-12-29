@@ -1,0 +1,360 @@
+/**
+ * OutputPane styles - unified streaming and display component
+ * 
+ * Features:
+ * - Smooth fade-in for new content chunks
+ * - Consistent markdown styling
+ * - Visual feedback for streaming vs editable states
+ */
+
+.output-pane {
+  width: calc(100% - 2 * var(--space-lg));
+  max-width: calc(100% - 2 * var(--space-lg));
+  margin: 0 var(--space-lg) var(--space-md) var(--space-lg);
+  min-height: 120px;
+  padding: var(--space-md);
+  font-family: inherit;
+  font-size: inherit;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+  box-sizing: border-box;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* Smooth transitions for content changes */
+  transition: background-color 0.2s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.output-pane-shell {
+  position: relative;
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.output-pane-shell > .output-pane {
+  flex: 1;
+}
+
+.output-pane::-webkit-scrollbar {
+  display: none;
+}
+
+/* Streaming state - show as plain text, lighter color, italic */
+.output-pane.streaming {
+  background: var(--color-bg-muted);
+  border-color: var(--color-accent);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  font-style: italic;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+/* Locked/finalizing state - non-editable but keep normal styling */
+.output-pane.locked {
+  background: var(--color-bg-muted);
+  border-color: var(--color-accent);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  font-style: normal;
+  color: var(--color-text);
+  white-space: normal;
+  cursor: default;
+}
+
+.output-pane__waiting {
+  position: absolute;
+  display: flex;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.output-pane__waiting--empty {
+  inset: 0;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl);
+}
+
+.output-pane__waiting--floating {
+  top: var(--space-md);
+  right: var(--space-md);
+  justify-content: flex-end;
+  max-width: calc(100% - (2 * var(--space-md)));
+}
+
+.output-pane__waiting-badge {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: min(100%, 420px);
+  padding: 8px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--color-bg), var(--color-accent) 10%);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+.output-pane__waiting-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in oklab, var(--color-accent), transparent 72%);
+  border-top-color: var(--color-accent);
+  animation: outputPaneWaitingSpin 0.85s linear infinite;
+  flex: 0 0 auto;
+}
+
+.output-pane__waiting-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.output-pane__waiting-text {
+  color: var(--color-text);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.output-pane__waiting-subtitle {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+@keyframes outputPaneWaitingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Editable state - white background when content exists */
+.output-pane.editable {
+  background: #ffffff;
+  cursor: text;
+}
+
+.output-pane.editable:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06), 0 0 0 2px var(--color-primary-light, rgba(59, 130, 246, 0.15));
+}
+
+/* Fade-in animation for new content - longer duration for smoother appearance */
+@keyframes contentFadeIn {
+  from {
+    opacity: 0.6;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Apply fade-in to direct children (paragraphs, headers, etc.) */
+.output-pane.streaming>* {
+  animation: contentFadeIn 0.4s ease-out forwards;
+  color: var(--color-text) !important;
+}
+
+/* "Settle" transition used when swapping in verified text */
+.output-pane.settling {
+  filter: blur(2px);
+  opacity: 0.88;
+  transition: filter 0.22s ease, opacity 0.22s ease;
+}
+
+/* Last child gets slightly longer animation for "typing" effect */
+.output-pane.streaming>*:last-child {
+  animation: contentFadeIn 0.5s ease-out forwards;
+}
+
+/* Ensure text is always dark/visible */
+.output-pane {
+  color: var(--color-text);
+}
+
+.output-pane p,
+.output-pane span,
+.output-pane div {
+  color: inherit;
+}
+
+/* Markdown element styles - compact for clinical notes */
+.output-pane h1 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1rem 0 0.35rem 0;
+  color: var(--color-text);
+}
+
+.output-pane h2 {
+  font-size: 1.18rem;
+  font-weight: 600;
+  margin: 0.8rem 0 0.3rem 0;
+  color: var(--color-text);
+}
+
+.output-pane h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0.65rem 0 0.25rem 0;
+  color: var(--color-text);
+}
+
+.output-pane h4 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  margin: 0.55rem 0 0.2rem 0;
+  color: var(--color-text-muted);
+}
+
+.output-pane p {
+  margin: 0.4rem 0;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.output-pane strong {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.output-pane em {
+  font-style: italic;
+  color: var(--color-text);
+}
+
+.output-pane ul,
+.output-pane ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+}
+
+.output-pane li {
+  margin: 0.25rem 0;
+  color: var(--color-text);
+}
+
+.output-pane blockquote {
+  margin: 0.75rem 0;
+  padding: 0.5rem 1rem;
+  border-left: 3px solid var(--color-primary);
+  background: var(--color-surface-alt, rgba(0, 0, 0, 0.02));
+  color: var(--color-text-muted);
+}
+
+.output-pane code {
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 0.9em;
+  padding: 0.125rem 0.25rem;
+  background: var(--color-surface-alt, rgba(0, 0, 0, 0.05));
+  border-radius: 3px;
+}
+
+.output-pane pre {
+  margin: 0.75rem 0;
+  padding: 1rem;
+  background: var(--color-surface-alt, rgba(0, 0, 0, 0.05));
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+}
+
+.output-pane pre code {
+  padding: 0;
+  background: none;
+}
+
+.output-pane hr {
+  display: none;
+}
+
+.output-pane a {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.output-pane a:hover {
+  text-decoration: none;
+}
+
+/* Table styles - minimal pretty lines */
+.output-pane .output-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+
+.output-pane .output-table-scroll > table {
+  margin: 0;
+}
+
+.output-pane table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.output-pane th,
+.output-pane td {
+  padding: 0.5rem;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  text-align: left;
+  vertical-align: top;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.output-pane th {
+  background: var(--color-surface-alt, rgba(0, 0, 0, 0.02));
+  font-weight: 600;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.12);
+}
+
+.output-pane tbody tr:not(:last-child) td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.output-pane tbody tr:last-child td {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Empty state */
+.output-pane:not(.streaming):not(.locked):empty::before {
+  content: 'Generated content will appear here...';
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .output-pane.settling { filter: none; opacity: 1; }
+
+  .output-pane,
+  .output-pane.settling,
+  .output-pane.streaming>*:last-child,
+  .output-pane.streaming>*,
+  .output-pane__waiting-spinner {
+    animation: none;
+    transition: none;
+  }
+}
+

@@ -1,0 +1,10 @@
+LocalScribe
+Copyright 2026 John Britton
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed by third parties, used under their own licenses. See LICENSES.md for the list.
+
+Notably:
+- tauri-plugin-biometry (vendored in app/src-tauri/vendor/tauri-plugin-biometry), MIT License, Copyright (c) 2025 Vladimir Pankratov. Its LICENSE file is kept in that directory.
+- llama.cpp and whisper.cpp (MIT), Tesseract OCR (Apache-2.0, built with Leptonica, BSD-2-Clause, and libpng), and FFmpeg (LGPL-2.1-or-later, built without --enable-gpl by scripts/build_ffmpeg_macos_lgpl.sh from the source at https://ffmpeg.org/releases/) run as separate programs. They are included in the Mac download and are not part of the source tree.

@@ -1,0 +1,71 @@
+/* Model Status Indicator - matches DictationMiniWidget styling */
+.model-status-indicator {
+  display: flex;
+  align-items: center;
+  margin-left: var(--space-sm);
+}
+
+/* Use exact same styling as mini widget model-chip */
+.model-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px 2px 6px;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+}
+
+.model-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  vertical-align: middle;
+  box-shadow: 0 0 0 2px var(--color-card);
+}
+
+.model-dot.ready { 
+  background: var(--color-ok, #22c55e); 
+}
+
+.model-dot.loading { 
+  background: var(--color-warning, #f59e0b); 
+  animation: modelPulse 1s ease-in-out infinite alternate; 
+}
+
+.model-dot.error { 
+  background: var(--color-error, #ef4444); 
+}
+
+.model-label {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+
+@keyframes modelPulse {
+  0% { opacity: 0.6; transform: scale(0.9); }
+  100% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .model-status-indicator {
+    margin-left: var(--space-xs);
+  }
+  
+  .model-chip {
+    padding: 2px 6px 2px 4px;
+  }
+  
+  .model-label {
+    font-size: 9px;
+    max-width: 80px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

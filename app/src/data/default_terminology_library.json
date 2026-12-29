@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "updated": "2026-01-01"
+  },
+  "terminology": [
+    {
+      "id": "risk_safety_si",
+      "category": "Risk / Safety",
+      "aliases": [
+        "SI"
+      ],
+      "canonical": "Suicidal ideation"
+    },
+    {
+      "id": "risk_safety_hi",
+      "category": "Risk / Safety",
+      "aliases": [
+        "HI"
+      ],
+      "canonical": "Homicidal ideation"
+    },
+    {
+      "id": "risk_safety_nssi",
+      "category": "Risk / Safety",
+      "aliases": [
+        "NSSI"
+      ],
+      "canonical": "Non-suicidal self-injury"
+    },
+    {
+      "id": "risk_safety_sib",
+      "category": "Risk / Safety",
+      "aliases": [
+        "SIB"
+      ],
+      "canonical": "Self-injurious behavior"
+    },
+    {
+      "id": "risk_safety_avh",
+      "category": "Risk / Safety",
+      "aliases": [
+        "AVH"
+      ],
+      "canonical": "Auditory and/or visual hallucinations"
+    },
+    {
+      "id": "therapy_cbt",
+      "category": "Therapy / Treatment",
+      "aliases": [
+        "CBT"
+      ],
+      "canonical": "Cognitive Behavioral Therapy"
+    },
+    {
+      "id": "therapy_dbt",
+      "category": "Therapy / Treatment",
+      "aliases": [
+        "DBT"
+      ],
+      "canonical": "Dialectical Behavior Therapy"
+    },
+    {
+      "id": "therapy_act",
+      "category": "Therapy / Treatment",
+      "aliases": [
+        "ACT"
+      ],
+      "canonical": "Acceptance and Commitment Therapy"
+    },
+    {
+      "id": "therapy_mi",
+      "category": "Therapy / Treatment",
+      "aliases": [
+        "MI"
+      ],
+      "canonical": "Motivational Interviewing"
+    },
+    {
+      "id": "therapy_erp",
+      "category": "Therapy / Treatment",
+      "aliases": [
+        "ERP"
+      ],
+      "canonical": "Exposure and Response Prevention"
+    },
+    {
+      "id": "therapy_tf_cbt",
+      "category": "Therapy / Treatment",
+      "aliases": [
+        "TF-CBT"
+      ],
+      "canonical": "Trauma-Focused Cognitive Behavioral Therapy"
+    },
+    {
+      "id": "process_mse",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "MSE"
+      ],
+      "canonical": "Mental Status Examination"
+    },
+    {
+      "id": "process_tx",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "Tx"
+      ],
+      "canonical": "Treatment"
+    },
+    {
+      "id": "process_tx_plan",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "Tx plan"
+      ],
+      "canonical": "Treatment plan"
+    },
+    {
+      "id": "process_dx",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "Dx"
+      ],
+      "canonical": "Diagnosis"
+    },
+    {
+      "id": "process_fu",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "F/U"
+      ],
+      "canonical": "Follow-up"
+    },
+    {
+      "id": "process_phi",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "PHI"
+      ],
+      "canonical": "Protected Health Information"
+    },
+    {
+      "id": "process_wnl",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "WNL"
+      ],
+      "canonical": "Within normal limits"
+    },
+    {
+      "id": "medical_pcp",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "PCP"
+      ],
+      "canonical": "Primary care provider"
+    },
+    {
+      "id": "medical_er",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "ER"
+      ],
+      "canonical": "Emergency department"
+    },
+    {
+      "id": "medical_ed",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "ED"
+      ],
+      "canonical": "Emergency department"
+    },
+    {
+      "id": "medical_prn",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "PRN"
+      ],
+      "canonical": "As needed"
+    },
+    {
+      "id": "medical_meds",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "Meds"
+      ],
+      "canonical": "Medications"
+    },
+    {
+      "id": "medical_hx",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "Hx"
+      ],
+      "canonical": "History"
+    },
+    {
+      "id": "shorthand_with",
+      "category": "Common Shorthand",
+      "aliases": [
+        "w/"
+      ],
+      "canonical": "with"
+    },
+    {
+      "id": "shorthand_without",
+      "category": "Common Shorthand",
+      "aliases": [
+        "w/o"
+      ],
+      "canonical": "without"
+    },
+    {
+      "id": "shorthand_related_to",
+      "category": "Common Shorthand",
+      "aliases": [
+        "r/t"
+      ],
+      "canonical": "related to"
+    },
+    {
+      "id": "shorthand_complains_of",
+      "category": "Common Shorthand",
+      "aliases": [
+        "c/o"
+      ],
+      "canonical": "complains of"
+    },
+    {
+      "id": "shorthand_symptoms",
+      "category": "Common Shorthand",
+      "aliases": [
+        "sxs"
+      ],
+      "canonical": "symptoms"
+    },
+    {
+      "id": "bio_biological",
+      "category": "Biopsychosocial",
+      "aliases": [
+        "bio"
+      ],
+      "canonical": "biological"
+    },
+    {
+      "id": "psych_psychological",
+      "category": "Biopsychosocial",
+      "aliases": [
+        "psych",
+        "psycho"
+      ],
+      "canonical": "psychological"
+    },
+    {
+      "id": "social_social",
+      "category": "Biopsychosocial",
+      "aliases": [
+        "soc"
+      ],
+      "canonical": "social"
+    },
+    {
+      "id": "env_environmental",
+      "category": "Biopsychosocial",
+      "aliases": [
+        "env"
+      ],
+      "canonical": "environmental"
+    },
+    {
+      "id": "bps_biopsychosocial",
+      "category": "Biopsychosocial",
+      "aliases": [
+        "bps"
+      ],
+      "canonical": "biopsychosocial"
+    },
+    {
+      "id": "shorthand_pt",
+      "category": "Common Shorthand",
+      "aliases": [
+        "pt"
+      ],
+      "canonical": "patient"
+    },
+    {
+      "id": "shorthand_clt",
+      "category": "Common Shorthand",
+      "aliases": [
+        "clt"
+      ],
+      "canonical": "client"
+    },
+    {
+      "id": "shorthand_yo",
+      "category": "Common Shorthand",
+      "aliases": [
+        "y/o"
+      ],
+      "canonical": "year old"
+    },
+    {
+      "id": "shorthand_ho",
+      "category": "Common Shorthand",
+      "aliases": [
+        "h/o"
+      ],
+      "canonical": "history of"
+    },
+    {
+      "id": "shorthand_sp",
+      "category": "Common Shorthand",
+      "aliases": [
+        "s/p"
+      ],
+      "canonical": "status post"
+    },
+    {
+      "id": "shorthand_dc",
+      "category": "Common Shorthand",
+      "aliases": [
+        "d/c"
+      ],
+      "canonical": "discharge"
+    },
+    {
+      "id": "shorthand_bc",
+      "category": "Common Shorthand",
+      "aliases": [
+        "b/c"
+      ],
+      "canonical": "because"
+    },
+    {
+      "id": "shorthand_imp",
+      "category": "Clinical Process / Documentation",
+      "aliases": [
+        "imp"
+      ],
+      "canonical": "impression"
+    },
+    {
+      "id": "medical_rx",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "Rx"
+      ],
+      "canonical": "prescription"
+    },
+    {
+      "id": "medical_sx",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "Sx"
+      ],
+      "canonical": "symptom"
+    },
+    {
+      "id": "medical_nkda",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "NKDA"
+      ],
+      "canonical": "No known drug allergies"
+    },
+    {
+      "id": "medical_adls",
+      "category": "Medical / Care Coordination",
+      "aliases": [
+        "ADLs"
+      ],
+      "canonical": "Activities of daily living"
+    },
+    {
+      "id": "dx_mdd",
+      "category": "Diagnoses",
+      "aliases": [
+        "MDD"
+      ],
+      "canonical": "Major Depressive Disorder"
+    },
+    {
+      "id": "dx_gad",
+      "category": "Diagnoses",
+      "aliases": [
+        "GAD"
+      ],
+      "canonical": "Generalized Anxiety Disorder"
+    },
+    {
+      "id": "dx_ptsd",
+      "category": "Diagnoses",
+      "aliases": [
+        "PTSD"
+      ],
+      "canonical": "Post-Traumatic Stress Disorder"
+    },
+    {
+      "id": "dx_adhd",
+      "category": "Diagnoses",
+      "aliases": [
+        "ADHD"
+      ],
+      "canonical": "Attention-Deficit/Hyperactivity Disorder"
+    },
+    {
+      "id": "dx_sud",
+      "category": "Diagnoses",
+      "aliases": [
+        "SUD"
+      ],
+      "canonical": "Substance Use Disorder"
+    },
+    {
+      "id": "dx_dmdd",
+      "category": "Diagnoses",
+      "aliases": [
+        "DMDD"
+      ],
+      "canonical": "Disruptive Mood Dysregulation Disorder"
+    },
+    {
+      "id": "dx_ocd",
+      "category": "Diagnoses",
+      "aliases": [
+        "OCD"
+      ],
+      "canonical": "Obsessive-Compulsive Disorder"
+    },
+    {
+      "id": "dx_odd",
+      "category": "Diagnoses",
+      "aliases": [
+        "ODD"
+      ],
+      "canonical": "Oppositional Defiant Disorder"
+    },
+    {
+      "id": "dx_asd",
+      "category": "Diagnoses",
+      "aliases": [
+        "ASD"
+      ],
+      "canonical": "Autism Spectrum Disorder"
+    },
+    {
+      "id": "dx_aud",
+      "category": "Diagnoses",
+      "aliases": [
+        "AUD"
+      ],
+      "canonical": "Alcohol Use Disorder"
+    },
+    {
+      "id": "shorthand_ro",
+      "category": "Common Shorthand",
+      "aliases": [
+        "r/o"
+      ],
+      "canonical": "rule out"
+    },
+    {
+      "id": "shorthand_dt",
+      "category": "Common Shorthand",
+      "aliases": [
+        "d/t"
+      ],
+      "canonical": "due to"
+    },
+    {
+      "id": "shorthand_do",
+      "category": "Common Shorthand",
+      "aliases": [
+        "d/o"
+      ],
+      "canonical": "disorder"
+    },
+    {
+      "id": "shorthand_ss",
+      "category": "Common Shorthand",
+      "aliases": [
+        "s/s"
+      ],
+      "canonical": "signs and symptoms"
+    },
+    {
+      "id": "shorthand_cb",
+      "category": "Common Shorthand",
+      "aliases": [
+        "c/b"
+      ],
+      "canonical": "complicated by"
+    },
+    {
+      "id": "shorthand_st",
+      "category": "Common Shorthand",
+      "aliases": [
+        "s/t"
+      ],
+      "canonical": "secondary to"
+    },
+    {
+      "id": "shorthand_aeb",
+      "category": "Common Shorthand",
+      "aliases": [
+        "aeb",
+        "AEB"
+      ],
+      "canonical": "as evidenced by"
+    },
+    {
+      "id": "shorthand_wu",
+      "category": "Common Shorthand",
+      "aliases": [
+        "w/u"
+      ],
+      "canonical": "workup"
+    },
+    {
+      "id": "shorthand_hpi",
+      "category": "Common Shorthand",
+      "aliases": [
+        "HPI"
+      ],
+      "canonical": "History of Present Illness"
+    }
+  ]
+}

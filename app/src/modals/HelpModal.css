@@ -1,0 +1,287 @@
+/* HelpModal.css — Help & Learn modal */
+
+.r-modal.help-modal {
+  max-width: 620px;
+  width: min(620px, 92vw);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-modal);
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.2),
+    0 20px 40px rgba(0, 0, 0, 0.1);
+  font-family: var(--font-body);
+  animation: modalSlideIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.help-modal .modal-header {
+  padding: var(--space-lg) var(--space-xl);
+  border-bottom: 1px solid var(--color-card-border);
+  background: linear-gradient(135deg,
+    var(--color-card) 0%,
+    color-mix(in oklab, var(--color-card) 95%, var(--color-bg)) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-md);
+  border-radius: var(--radius-modal) var(--radius-modal) 0 0;
+}
+
+.help-modal .modal-header h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Help modal icon should be white, not red */
+.help-modal .modal-header .modal-icon.info {
+  color: white;
+}
+
+.help-modal-body {
+  padding: var(--space-xl) !important;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.help-modal-body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* ---- Actions row (Help Mode toggle + Replay tutorial) ---- */
+
+.help-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.help-mode-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+
+.help-mode-toggle-row:hover {
+  border-color: var(--color-accent);
+}
+
+.help-mode-toggle-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.help-action-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+  text-align: left;
+  font-family: var(--font-body);
+  color: var(--color-text);
+}
+
+.help-action-btn:hover {
+  border-color: var(--color-accent);
+}
+
+.help-action-btn .ls-icon {
+  flex-shrink: 0;
+  color: var(--color-accent);
+}
+
+.help-action-btn--warn .ls-icon {
+  color: var(--color-warn);
+}
+
+.help-action-btn--warn:hover {
+  border-color: var(--color-warn);
+}
+
+.help-action-title {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.help-action-desc {
+  font-size: 0.825rem;
+  color: var(--color-text-muted);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+/* ---- Section headings ---- */
+
+.help-section-heading {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ---- Features grid ---- */
+
+.help-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+@media (max-width: 540px) {
+  .help-features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.help-feature-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.15s ease;
+}
+
+.help-feature-card:hover {
+  border-color: var(--color-accent);
+}
+
+.help-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  flex-shrink: 0;
+}
+
+.help-feature-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.help-feature-title {
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.help-feature-desc {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+/* ---- Resource links ---- */
+
+.help-resource-links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.help-resource-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--radius-md);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.help-resource-link:hover {
+  background: var(--color-bg-muted);
+  color: var(--color-accent-hover);
+}
+
+button.help-resource-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+/* ---- AI Content Reporting Section ---- */
+
+.help-report-section {
+  margin-top: var(--space-xl);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-card);
+}
+
+.help-report-section--focused {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent), white 60%);
+}
+
+.help-report-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-bg-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.help-report-copy {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text);
+}
+
+.help-report-copy--muted {
+  color: var(--color-text-muted);
+}
+
+.help-action-btn--report {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.help-action-btn--report:hover {
+  background: var(--color-card-hover);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-accent), white 60%);
+}

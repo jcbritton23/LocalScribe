@@ -1,0 +1,101 @@
+:root {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+
+  /* Semantic aliases used across legacy styles */
+  --color-hover: color-mix(in oklab, var(--color-bg) 92%, var(--color-text) 8%);
+  --color-surface: var(--color-bg);
+  --color-surface-alt: var(--color-card-hover);
+  --color-bg-secondary: var(--color-bg-muted);
+  --color-bg-subtle: color-mix(in oklab, var(--color-bg) 96%, var(--color-card) 4%);
+  --color-bg-hover: var(--color-hover);
+  --color-bg-input: color-mix(in oklab, var(--color-bg) 94%, var(--color-card) 6%);
+  --color-bg-active: var(--color-card-hover);
+  --color-border-muted: color-mix(in oklab, var(--color-border) 70%, transparent);
+  --color-border-subtle: color-mix(in oklab, var(--color-border) 45%, transparent);
+  --color-border-hover: color-mix(in oklab, var(--color-border) 70%, var(--color-accent) 30%);
+  --color-card-alt: color-mix(in oklab, var(--color-card) 84%, var(--color-bg) 16%);
+  --color-accent-light: color-mix(in oklab, var(--color-accent) 16%, var(--color-bg));
+  --color-accent-dark: var(--color-accent-hover);
+  --color-accent-bg: color-mix(in oklab, var(--color-accent) 14%, var(--color-bg));
+  --color-accent-subtle: color-mix(in oklab, var(--color-accent) 10%, var(--color-bg));
+  --color-accent-text: var(--color-accent-contrast);
+  --color-accent-transparent: color-mix(in oklab, var(--color-accent) 25%, transparent);
+
+  /* State aliases */
+  --color-success: var(--color-ok);
+  --color-success-bg: color-mix(in oklab, var(--color-ok) 14%, var(--color-bg));
+  --color-success-border: color-mix(in oklab, var(--color-ok) 32%, transparent);
+  --color-warning: var(--color-warn);
+  --color-warning-text: var(--color-warn);
+  --color-warning-bg: color-mix(in oklab, var(--color-warn) 16%, var(--color-bg));
+  --color-warning-border: color-mix(in oklab, var(--color-warn) 32%, transparent);
+  --color-warning-light: color-mix(in oklab, var(--color-warn) 12%, var(--color-bg));
+  --color-warning-dark: color-mix(in oklab, var(--color-warn) 72%, black 28%);
+  --color-warn-bg: var(--color-warning-bg);
+  --color-warn-text: var(--color-warn);
+  --color-error-light: color-mix(in oklab, var(--color-error) 12%, var(--color-bg));
+  --color-error-bg: color-mix(in oklab, var(--color-error) 12%, var(--color-bg));
+  --color-error-border: color-mix(in oklab, var(--color-error) 32%, transparent);
+  --color-danger: var(--color-error);
+  --color-danger-bg: var(--color-error-bg);
+  --color-danger-contrast: var(--color-accent-contrast);
+  --color-info: var(--color-accent);
+  --color-info-bg: color-mix(in oklab, var(--color-accent) 14%, var(--color-bg));
+
+  /* Accent-as-primary aliases */
+  --color-primary: var(--color-accent);
+  --color-primary-bg: var(--color-accent-bg);
+  --color-primary-light: color-mix(in oklab, var(--color-accent) 18%, transparent);
+  --color-primary-5: color-mix(in oklab, var(--color-accent) 5%, transparent);
+  --color-primary-10: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  --color-primary-20: color-mix(in oklab, var(--color-accent) 20%, transparent);
+  --color-error-rgb: 185 28 28;
+  --color-danger-rgb: 185 28 28;
+  --color-pink: #ec4899;
+  --color-pink-bg: color-mix(in oklab, #ec4899 14%, var(--color-bg));
+  --color-purple: #8b5cf6;
+  --color-purple-bg: color-mix(in oklab, #8b5cf6 14%, var(--color-bg));
+
+  /* Generic aliases */
+  --accent-secondary: var(--color-accent-hover);
+  --badge-bg: var(--color-accent);
+  --color-secondary: var(--color-card);
+  --color-secondary-text: var(--color-text);
+  --color-ok-text: var(--color-accent-contrast);
+  --color-bg-dark: color-mix(in oklab, var(--color-bg) 78%, black 22%);
+  --color-card-dark: color-mix(in oklab, var(--color-card) 84%, black 16%);
+  --color-border-dark: color-mix(in oklab, var(--color-border) 75%, black 25%);
+  --bg-secondary: var(--color-bg-secondary);
+  --text-muted: var(--color-text-muted);
+  --danger: var(--color-error);
+  --error: var(--color-error);
+  --error-bg: var(--color-error-bg);
+  --warn: var(--color-warn);
+  --muted: var(--color-text-muted);
+  --surface-1: var(--color-card);
+  --surface-2: var(--color-bg-secondary);
+  --progress: var(--color-accent);
+  --progress-color: var(--color-accent);
+
+  /* Motion/spacing fallbacks used by older components */
+  --motion-base: 0.2s;
+  --ease-standard: ease;
+  --ease-press: ease-out;
+  --shadow-card: var(--shadow-md);
+  --shadow-xs: 0 1px 1px rgba(0, 0, 0, 0.08);
+  --shadow-xl: 0 18px 40px rgba(0, 0, 0, 0.2);
+  --space-xxs: 2px;
+  --space-xxl: 32px;
+  --font-display: var(--font-body);
+  --control-height: 36px;
+  --control-height-sm: 32px;
+  --menu-max-height: 240px;
+  --status-bg-color: var(--color-card);
+  --mic-level-width: 0%;
+  --progress-width: 0%;
+  --preview-bg: var(--color-bg);
+  --preview-card: var(--color-card);
+  --preview-text: var(--color-text);
+  --preview-accent: var(--color-accent);
+}

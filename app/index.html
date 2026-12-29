@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <title>LocalScribe</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+    }
+
+    #root {
+      min-height: 100vh;
+    }
+
+    .boot-placeholder {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      color: #374151;
+      font: 14px/1.4 "Segoe UI", sans-serif;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root">
+    <div class="boot-placeholder">Loading LocalScribe...</div>
+  </div>
+  <script type="module" src="./boot-diagnostic.js"></script>
+</body>
+
+</html>

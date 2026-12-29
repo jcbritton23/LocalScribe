@@ -1,0 +1,488 @@
+.template-editor-overlay .template-editor-modal {
+  width: min(1200px, 94vw);
+  height: 90vh;
+  max-height: 90vh;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Prevent outer modal scrollbar; keep content contained within the modal. */
+.template-editor-overlay .template-editor-modal .modal-body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+  min-height: 0;
+  padding-bottom: var(--space-md);
+}
+
+.template-editor-toast {
+  margin: 0 0 var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.template-editor-top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.template-editor-template-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  /* Bottom-align so normal mode matches New Template baseline (prevents visual jump) */
+  align-items: end;
+  /* Keep the header row height consistent between view/edit and new-template
+     mode (which has labels above inputs). */
+  min-height: 92px;
+}
+
+.template-editor-template-row.template-editor-template-row-new {
+  /* Keep the header row in the same vertical position as the normal mode row */
+  align-items: center;
+}
+
+.template-editor-template-select {
+  min-width: 280px;
+  min-width: 0;
+  align-self: end;
+}
+
+.template-name-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+}
+
+.template-name-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 18%, transparent);
+}
+
+.template-editor-save-btn {
+  background: var(--color-accent) !important;
+  color: var(--color-accent-contrast, #fff) !important;
+  border-color: var(--color-accent) !important;
+}
+
+.template-editor-save-btn:hover {
+  background: var(--color-accent-hover, var(--color-accent)) !important;
+  border-color: var(--color-accent-hover, var(--color-accent)) !important;
+}
+
+.template-editor-new-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 420px) 128px;
+  gap: var(--space-sm);
+  /* Keep both new-template controls on the same baseline */
+  align-items: end;
+  min-width: 0;
+  overflow: hidden;
+  /* Bottom-align within the parent header row while the row itself stays centered */
+  align-self: end;
+}
+
+.template-editor-new-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* Keep inputs/selects aligned with the normal header row.
+   Show labels, but don't let them shift the control baseline. */
+.template-editor-template-row-new .template-editor-new-field {
+  padding-top: 16px;
+}
+
+.template-editor-template-row-new .template-editor-new-field label {
+  position: absolute;
+  margin-top: -16px;
+  left: 4px;
+}
+
+.template-editor-template-row-new .template-editor-new-field {
+  position: relative;
+}
+
+.template-editor-new-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.template-editor-new-field .template-name-input {
+  width: 100%;
+  min-width: 0;
+  max-width: 420px;
+}
+
+/* Prevent the name input from overflowing its grid column (default input sizing
+   is content-box, so padding/border can cause visual overlap). */
+.template-editor-template-row-new .template-editor-new-field .template-name-input {
+  box-sizing: border-box;
+}
+
+/* Match Category select control height to the Template name input height */
+.template-editor-template-row-new .template-category-select .select-trigger {
+  box-sizing: border-box;
+  height: 34px;
+  min-height: 34px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.template-editor-template-row-new .template-editor-new-field .template-name-input {
+  height: 34px;
+  line-height: 1.4;
+}
+
+/* Category select: reduce excessive right padding so the value doesn't look
+   cramped within a small fixed-width control. */
+.template-editor-template-row-new .template-category-select .select-trigger {
+  /* Tighten right padding so the value doesn't look overly inset in a narrow control */
+  padding: 8px 6px 8px 10px;
+}
+
+.template-editor-template-row-new .template-category-select .select-arrow {
+  margin-left: 4px;
+  min-width: 14px;
+  text-align: center;
+}
+
+.template-editor-new-field.template-category-select {
+  width: 128px;
+  min-width: 128px;
+}
+
+.template-editor-template-row-new .template-editor-template-actions {
+  /* Bottom-align actions with the controls */
+  align-self: end;
+}
+
+.template-editor-template-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-self: end;
+}
+
+/* Outlined danger button variant for Delete in this modal. */
+.template-editor-template-actions .template-editor-delete-outline {
+  background: transparent;
+  border: 2px solid #b00020;
+  /* Foreground (text + icon) needs to be high-contrast even if btn-secondary
+     applies muted colors. */
+  color: #7a0014 !important;
+  font-weight: 600;
+  opacity: 1 !important;
+}
+
+.template-editor-template-actions .template-editor-delete-outline,
+.template-editor-template-actions .template-editor-delete-outline * {
+  color: #7a0014 !important;
+  opacity: 1 !important;
+}
+
+.template-editor-template-actions .template-editor-delete-outline svg {
+  stroke: #7a0014 !important;
+  fill: none !important;
+  opacity: 1 !important;
+}
+
+.template-editor-template-actions .template-editor-delete-outline:hover {
+  background: color-mix(in oklab, #b00020 10%, transparent);
+}
+
+/* Keep the primary action button (Edit/Save) consistent size and prevent it inheriting
+   the global oversized .btn-primary styles. */
+.template-editor-template-actions .template-editor-primary-action {
+  min-width: 110px;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.template-editor-template-actions .template-editor-primary-action.btn-primary {
+  min-width: 110px;
+  padding: var(--space-sm) var(--space-lg);
+  font-size: 14px;
+  font-weight: 600;
+  align-self: center;
+}
+
+.template-editor-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: var(--space-md);
+  align-items: start;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.template-editor-left,
+.template-editor-right {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* The right pane can become very wide on large screens; keep the form content
+   at a readable width instead of stretching all the way to the modal edge. */
+.template-editor-right .template-editor-template-meta,
+.template-editor-right .template-editor-section-editor,
+.template-editor-right .template-editor-empty-right {
+  width: 100%;
+  max-width: 760px;
+  margin-right: auto;
+}
+
+.template-editor-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-bg);
+  padding: calc(var(--space-md) + 2px);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  box-shadow: 0 8px 20px color-mix(in oklab, var(--color-shadow, #000) 6%, transparent);
+}
+
+.template-editor-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+
+.template-editor-card-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.template-editor-section-actions {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.template-editor-search input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.template-editor-search {
+  margin-bottom: var(--space-sm);
+}
+
+.template-editor-section-list {
+  overflow: auto;
+  min-height: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.template-editor-section-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+  cursor: pointer;
+  user-select: none;
+}
+
+.template-editor-section-row:last-child {
+  border-bottom: none;
+}
+
+.template-editor-section-row:hover {
+  background: color-mix(in oklab, var(--color-accent) 8%, var(--color-surface));
+}
+
+.template-editor-section-row.selected {
+  background: color-mix(in oklab, var(--color-accent) 14%, var(--color-surface));
+  outline: 2px solid color-mix(in oklab, var(--color-accent) 45%, transparent);
+  outline-offset: -2px;
+}
+
+.template-editor-section-prefix {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.template-editor-section-title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+.template-editor-section-delete {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  padding: 4px;
+  border-radius: var(--radius-button);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.template-editor-section-delete:hover {
+  color: var(--color-error);
+  background: color-mix(in oklab, var(--color-error) 12%, transparent);
+}
+
+.template-editor-empty,
+.template-editor-empty-right {
+  padding: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.template-editor-template-meta {
+  display: grid;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-md);
+  margin-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  min-width: 0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: baseline;
+  min-width: 0;
+}
+
+/* In the right pane, keep the control column to a readable width and
+   avoid stretching inputs to the far right edge of the modal. */
+.template-editor-right .form-row {
+  grid-template-columns: minmax(140px, 220px) minmax(0, 460px);
+}
+
+.template-editor-right .form-row > :nth-child(2) {
+  justify-self: stretch;
+  width: min(100%, 460px);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.form-row label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: normal;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.form-row input,
+.form-row textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 13px;
+  box-sizing: border-box;
+}
+
+/* Cap actual control width in the right pane so it doesn't keep expanding
+   when the modal is very wide. */
+.template-editor-right .form-row input,
+.template-editor-right .form-row textarea {
+  max-width: 460px;
+  min-width: 0;
+}
+
+.template-editor-right .form-row .template-select {
+  justify-self: stretch;
+  width: min(100%, 460px) !important;
+  max-width: 100%;
+  min-width: 0 !important;
+}
+
+.template-editor-right .form-row .template-select .select-trigger {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Long unbroken text shouldn't visually push controls; keep it contained. */
+.template-editor-right .form-row input,
+.template-editor-right .form-row textarea {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.form-row textarea {
+  resize: none;
+  min-height: 84px;
+}
+
+.form-row input:focus,
+.form-row textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-accent) 18%, transparent);
+}
+
+.form-hint {
+  margin-top: var(--space-xs);
+  font-size: 12px;
+  color: var(--color-text-muted);
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 980px) {
+  .template-editor-grid {
+    grid-template-columns: 1fr;
+  }
+  .template-editor-template-row {
+    grid-template-columns: 1fr;
+  }
+  .template-editor-template-actions {
+    justify-content: flex-start;
+  }
+  .template-editor-right .form-row {
+    grid-template-columns: 1fr;
+  }
+  .template-editor-right .form-row > :nth-child(2),
+  .template-editor-right .form-row .template-select {
+    width: 100% !important;
+  }
+}

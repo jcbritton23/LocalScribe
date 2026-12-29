@@ -1,0 +1,39 @@
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+websockets>=11.0,<13.0
+wsproto>=1.2.0
+pydantic==2.5.0
+python-multipart==0.0.6
+requests>=2.31.0
+huggingface_hub>=0.19.0
+
+# PDF processing
+pypdfium2>=4.0.0  # Apache 2.0 / BSD - replaces PyMuPDF (AGPL-3.0)
+Pillow>=10.0.0  # Required for pypdfium2 bitmap.to_pil()
+pdfplumber>=0.11.0  # 0.11.x works with pdfminer.six required by camelot-py 1.x
+camelot-py>=1.0.0  # 1.x uses pypdfium2 by default (no Ghostscript/AGPL)
+pandas==2.2.2
+numpy==1.26.4
+opencv-python-headless>=4.7.0  # single OpenCV for server (camelot, etc.); no GUI
+
+# DOCX processing
+python-docx==1.1.0
+
+# OCR (required - for image-based PDFs and table extraction)
+pytesseract==0.3.10
+# Note: Tesseract OCR engine must be installed separately
+# Windows: Download from https://github.com/UB-Mannheim/tesseract/wiki
+# macOS: brew install tesseract
+# Linux: apt-get install tesseract-ocr
+
+# Spreadsheets (fastexcel is 10-20x faster than openpyxl for reading)
+fastexcel>=0.19.0  # MIT License - Rust-backed, high-performance Excel reader
+# openpyxl>=3.1.5   # ARCHIVED: Use fastexcel instead (faster, handles corrupted files)
+pandas>=2.2.2     # Required by fastexcel for DataFrame conversion
+
+# Audio processing (Whisper.cpp live/session runtime)
+pywhispercpp
+psutil>=5.9.0  # For CPU thread management
+
+# Table detection enhancements (intentionally excluded from packaged runtime)
+# unstructured[pdf]==0.18.14

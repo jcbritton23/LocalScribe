@@ -1,0 +1,16 @@
+node_modules/
+dist/
+target/
+.venv/
+__pycache__/
+.env*
+.DS_Store
+*.log
+app/runtime/
+app/models/
+app/bin/
+app/llama/
+app/qpdf/
+app/src-tauri/gen/
+app/playwright-report/
+app/test-results/

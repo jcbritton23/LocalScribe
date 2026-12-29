@@ -1,0 +1,7 @@
+[[permission]]
+identifier = "allow-media-capture"
+description = "Allows access to media capture devices for getUserMedia API."
+commands.allow = [
+    "media:capture_audio",
+    "media:enumerate_devices"
+]

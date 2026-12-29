@@ -1,0 +1,11 @@
+# Event permissions for drag and drop
+identifier = "event:default"
+description = "Event permissions for drag and drop functionality"
+
+[permissions]
+event = ["listen"]
+
+[platforms]
+linux = true
+macOS = true
+windows = true

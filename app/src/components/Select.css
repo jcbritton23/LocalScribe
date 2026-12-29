@@ -1,0 +1,221 @@
+.select-container {
+  position: relative;
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  isolation: isolate;
+  text-align: left;
+  direction: ltr;
+}
+
+.select-container.open {
+  /* Ensure proper stacking context */
+  overflow: visible;
+}
+
+.select-container.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--color-card);
+  border: var(--border-panel) solid var(--color-card-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  min-height: var(--control-height, 36px);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+/* Compact variant for tighter layouts */
+.select-container.compact .select-trigger {
+  min-height: var(--control-height-sm, 32px);
+  padding: var(--space-xs) var(--space-sm);
+  font-size: 13px;
+}
+
+.select-container.open .select-trigger {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 25%, transparent);
+}
+
+.select-value {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.select-arrow {
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.select-arrow::before {
+  content: '';
+  color: inherit;
+  display: inline-block;
+}
+
+.select-container.open .select-arrow {
+  transform: rotate(180deg);
+}
+
+.select-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  /* z-index is set dynamically via inline styles */
+  background: var(--color-card);
+  border: var(--border-panel) solid var(--color-card-border);
+  border-radius: var(--radius-modal);
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.2),
+    0 20px 40px rgba(0, 0, 0, 0.1);
+  max-height: var(--menu-max-height, 240px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 1px;
+  min-width: 280px;
+  max-width: 400px;
+  font-family: var(--font-body);
+  /* Hide scrollbar but keep scrolling functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.select-dropdown::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Webkit */
+}
+
+/* Ensure dropdowns in modals appear above all modal content */
+.r-modal .select-dropdown {
+  z-index: 99999 !important;
+}
+
+.select-dropdown-fixed {
+  position: fixed !important;
+  font-family: var(--font-body); /* Portaled to body, outside the app shell font */
+  /* Position and z-index are set via inline styles */
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  max-height: min(200px, calc(100vh - 120px));
+  overflow-y: auto;
+  overflow-x: hidden;
+  margin-top: 1px;
+  min-width: 280px;
+  max-width: 400px;
+  z-index: 10001; /* Ensure above modal overlays */
+  /* Hide scrollbar but keep scrolling functionality */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.select-dropdown-fixed::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Webkit */
+}
+
+.select-no-items {
+  padding: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+.select-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--space-xs) var(--space-md);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  min-width: 0;
+  min-height: 32px;
+  text-align: left;
+  direction: ltr;
+}
+
+.select-item:hover {
+  background-color: var(--color-card-hover);
+}
+
+.select-item.selected {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+}
+
+.select-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.select-item.disabled:hover {
+  background-color: transparent;
+}
+
+.select-item-label {
+  font-weight: 400;
+  color: var(--color-text);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+  line-height: 1.4;
+  width: 100%;
+}
+
+.select-item-badge {
+  background: var(--badge-bg, #6c757d);
+  color: white;
+  padding: 2px 6px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 500;
+  margin-top: 2px;
+  align-self: flex-start;
+}
+
+.select-item-description {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  margin-top: 2px;
+  white-space: normal;
+  width: 100%;
+}
+
+.select-item.selected .select-item-description {
+  color: inherit;
+}
+
+/* Group headers */
+.select-group {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.select-group:last-child {
+  border-bottom: none;
+}
+
+.select-group-header {
+  padding: 6px 12px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-muted);
+  border-bottom: 1px solid var(--color-border);
+}

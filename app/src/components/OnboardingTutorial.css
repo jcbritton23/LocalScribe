@@ -1,0 +1,420 @@
+/* OnboardingTutorial.css — Floating popover walkthrough */
+
+/* Transparent overlay — no blur, no scrim, no click-blocking */
+.onboarding-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1900;
+  /* Fully transparent — lets user see and interact with the UI behind */
+  background: transparent;
+  pointer-events: none;
+}
+
+/* Popover card */
+.onboarding-popover {
+  position: fixed;
+  z-index: 1901;
+  width: min(420px, 90vw);
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-modal);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.22),
+    0 4px 12px rgba(0, 0, 0, 0.12);
+  font-family: var(--font-body);
+  display: flex;
+  flex-direction: column;
+  animation: onboardingSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow: hidden;
+  /* Popover itself IS interactive */
+  pointer-events: auto;
+}
+
+@keyframes onboardingSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---- Caret / arrow triangle ---- */
+.onboarding-popover::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--color-card);
+  border: 1px solid var(--color-card-border);
+  transform: rotate(45deg);
+  z-index: -1;
+}
+
+.onboarding-popover[data-caret="none"]::after {
+  display: none;
+}
+
+.onboarding-popover[data-caret="left"]::after {
+  left: -8px;
+  top: 50%;
+  margin-top: -7px;
+  border-right: none;
+  border-top: none;
+}
+
+.onboarding-popover[data-caret="right"]::after {
+  right: -8px;
+  top: 50%;
+  margin-top: -7px;
+  border-left: none;
+  border-bottom: none;
+}
+
+.onboarding-popover[data-caret="top"]::after {
+  top: -8px;
+  left: 50%;
+  margin-left: -7px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.onboarding-popover[data-caret="bottom"]::after {
+  bottom: -8px;
+  left: 50%;
+  margin-left: -7px;
+  border-top: none;
+  border-left: none;
+}
+
+/* ---- Header ---- */
+.onboarding-header-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  padding-bottom: 0;
+}
+
+.onboarding-header-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.onboarding-header-text h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.3;
+}
+
+.onboarding-close-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-xs);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.onboarding-close-btn:hover {
+  background: var(--color-card-hover);
+  color: var(--color-text);
+}
+
+/* ---- Body ---- */
+.onboarding-body {
+  padding: var(--space-md) var(--space-xl) var(--space-lg);
+}
+
+.onboarding-body p {
+  margin: 0;
+  font-size: 0.925rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.onboarding-body p + p {
+  margin-top: var(--space-sm);
+}
+
+/* Accent action button inside body */
+.onboarding-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border: none;
+  border-radius: var(--radius-button);
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.onboarding-action-btn:hover {
+  background: var(--btn-bg-hover);
+}
+
+.onboarding-action-btn:active {
+  background: var(--btn-bg-active);
+}
+
+/* External link inside body */
+.onboarding-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--space-sm);
+  color: var(--color-accent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.onboarding-link:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+/* ---- Footer ---- */
+.onboarding-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-xl);
+  border-top: 1px solid var(--color-card-border);
+  background: linear-gradient(135deg,
+    var(--color-card) 0%,
+    color-mix(in oklab, var(--color-card) 95%, var(--color-bg)) 100%);
+  border-radius: 0 0 var(--radius-modal) var(--radius-modal);
+}
+
+.onboarding-startup-check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.onboarding-startup-check input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+  accent-color: var(--color-accent);
+}
+
+/* Navigation controls */
+.onboarding-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.onboarding-counter {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 36px;
+  text-align: center;
+}
+
+.onboarding-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  color: var(--color-text);
+  transition: all 0.15s ease;
+}
+
+.onboarding-nav-btn:hover:not(:disabled) {
+  background: var(--color-card-hover);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.onboarding-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.onboarding-finish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  background: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border: none;
+  border-radius: var(--radius-button);
+  font-size: 0.85rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.onboarding-finish-btn:hover {
+  background: var(--btn-bg-hover);
+}
+
+/* ---- Slide icon badge ---- */
+.onboarding-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg,
+    var(--color-accent) 0%,
+    color-mix(in oklab, var(--color-accent) 75%, var(--color-bg)) 100%);
+  color: var(--color-accent-contrast);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- Slide transition ---- */
+.onboarding-slide-content {
+  transition: opacity 0.2s ease;
+}
+
+.onboarding-slide-content.fading {
+  opacity: 0;
+}
+
+/* ================================================================== */
+/*  Highlight — applied to target elements during tutorial             */
+/* ================================================================== */
+
+/* Persistent subtle outline while slide is active */
+.onboarding-highlight-target {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid color-mix(in oklab, var(--color-accent) 72%, white 14%) !important;
+  outline-offset: 3px;
+  border-radius: calc(var(--radius-md) + 2px);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-accent) 18%, transparent),
+    0 16px 34px color-mix(in oklab, var(--color-accent) 18%, transparent) !important;
+  transition:
+    outline-color 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+/* One-shot color flash on enter (runs once, ~3s) */
+.onboarding-highlight-flash {
+  animation: onboardingFlash 3s ease-out 1 forwards;
+}
+
+@keyframes onboardingFlash {
+  0% {
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--color-accent) 28%, transparent),
+      0 20px 42px color-mix(in oklab, var(--color-accent) 28%, transparent) !important;
+  }
+  30% {
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--color-accent) 23%, transparent),
+      0 16px 34px color-mix(in oklab, var(--color-accent) 22%, transparent) !important;
+  }
+  60% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-accent) 20%, transparent),
+      0 14px 28px color-mix(in oklab, var(--color-accent) 18%, transparent) !important;
+  }
+  100% {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--color-accent) 18%, transparent),
+      0 16px 34px color-mix(in oklab, var(--color-accent) 18%, transparent) !important;
+  }
+}
+
+.nav-button.onboarding-highlight-target,
+.btn.onboarding-highlight-target,
+.toolbar-btn.onboarding-highlight-target {
+  background-clip: padding-box;
+}
+
+[data-onboarding-target="clinical-input-panel"].onboarding-highlight-target,
+[data-onboarding-target="output-panel"].onboarding-highlight-target {
+  border-color: color-mix(in oklab, var(--color-accent) 62%, white 12%) !important;
+  background: color-mix(in oklab, var(--color-accent) 12%, var(--color-bg-input) 88%) !important;
+  box-shadow:
+    0 0 0 2px color-mix(in oklab, var(--color-accent) 32%, transparent),
+    0 22px 44px color-mix(in oklab, var(--color-accent) 18%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 18%, transparent) !important;
+}
+
+[data-onboarding-target="clinical-input-panel"].onboarding-highlight-flash,
+[data-onboarding-target="output-panel"].onboarding-highlight-flash {
+  animation: onboardingPanelFlash 3s ease-out 1 forwards;
+}
+
+@keyframes onboardingPanelFlash {
+  0% {
+    background: color-mix(in oklab, var(--color-accent) 18%, var(--color-bg-input) 82%) !important;
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--color-accent) 34%, transparent),
+      0 26px 52px color-mix(in oklab, var(--color-accent) 22%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 22%, transparent) !important;
+  }
+  35% {
+    background: color-mix(in oklab, var(--color-accent) 14%, var(--color-bg-input) 86%) !important;
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--color-accent) 28%, transparent),
+      0 22px 44px color-mix(in oklab, var(--color-accent) 19%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 19%, transparent) !important;
+  }
+  100% {
+    background: color-mix(in oklab, var(--color-accent) 12%, var(--color-bg-input) 88%) !important;
+    box-shadow:
+      0 0 0 2px color-mix(in oklab, var(--color-accent) 32%, transparent),
+      0 22px 44px color-mix(in oklab, var(--color-accent) 18%, transparent),
+      inset 0 0 0 1px color-mix(in oklab, var(--color-accent) 18%, transparent) !important;
+  }
+}
+
+.onboarding-open .onboarding-highlight-target:disabled {
+  opacity: 1 !important;
+  color: var(--color-accent-contrast) !important;
+  background: color-mix(in oklab, var(--color-accent) 92%, white 8%) !important;
+  border-color: color-mix(in oklab, var(--color-accent) 72%, black 8%) !important;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-accent) 22%, transparent),
+    0 12px 28px color-mix(in oklab, var(--color-accent) 20%, transparent) !important;
+  filter: none !important;
+}
+
+.onboarding-open .onboarding-highlight-target:disabled .btn-icon,
+.onboarding-open .onboarding-highlight-target:disabled .btn-text {
+  opacity: 1 !important;
+  color: inherit !important;
+}

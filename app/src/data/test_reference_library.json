@@ -1,0 +1,2406 @@
+{
+  "meta": {
+    "schema_version": "1.0",
+    "updated": "2025-01-27",
+    "notes": "All tests include brief index/subtest blurbs and scoring type (standard 100/15; scaled 10/3; T 50/10; raw/cut score; custom)."
+  },
+  "screening_symptom": {
+    "PHQ-9": {
+      "name": "Patient Health Questionnaire-9",
+      "aliases": [
+        "PHQ9",
+        "PHQ 9"
+      ],
+      "publisher": "Pfizer/Spitzer et al.",
+      "description": "9-item depression severity screener; scores 0–27 (higher = more severe).",
+      "indices": {
+        "Total": "Sum of nine items reflecting DSM depression symptoms."
+      },
+      "subtests": {
+        "Anhedonia": "Little interest or pleasure in doing things.",
+        "Depressed Mood": "Feeling down, depressed, or hopeless.",
+        "Sleep": "Trouble falling/staying asleep or sleeping too much.",
+        "Energy": "Feeling tired or having little energy.",
+        "Appetite": "Poor appetite or overeating.",
+        "Self-worth": "Feeling bad about yourself or failure.",
+        "Concentration": "Trouble concentrating.",
+        "Psychomotor": "Moving/speaking slowly or fidgety/restless.",
+        "SI": "Thoughts that you would be better off dead or self-harm."
+      },
+      "scoring": {
+        "indices": "Raw summed score (0–27) with cut bands (minimal/mild/moderate/moderately severe/severe).",
+        "subtests": "Item Likert 0–3; descriptive only."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "GAD-7": {
+      "name": "Generalized Anxiety Disorder-7",
+      "aliases": [
+        "GAD7",
+        "GAD 7"
+      ],
+      "publisher": "Pfizer/Spitzer et al.",
+      "description": "7-item anxiety severity screener; scores 0–21.",
+      "indices": {
+        "Total": "Sum of seven items indexing generalized anxiety severity."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Raw total (0–21) with 5/10/15 cut bands.",
+        "subtests": "Item Likert 0–3; descriptive only."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "BDI-II": {
+      "name": "Beck Depression Inventory-II",
+      "aliases": [
+        "BDI2",
+        "BDI"
+      ],
+      "publisher": "Pearson",
+      "description": "21-item measure of depressive symptom severity in adolescents/adults.",
+      "indices": {
+        "Total": "Total score reflects current depressive symptom severity."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Raw total (0–63) with severity ranges.",
+        "subtests": "Item Likert 0–3; descriptive only."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "BAI": {
+      "name": "Beck Anxiety Inventory",
+      "aliases": [],
+      "publisher": "Pearson",
+      "description": "21-item measure of anxiety symptom severity.",
+      "indices": {
+        "Total": "Total score reflects physical and cognitive anxiety symptoms."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Raw total (0–63) with severity bands.",
+        "subtests": "Item Likert 0–3; descriptive only."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "STAI": {
+      "name": "State-Trait Anxiety Inventory",
+      "aliases": [
+        "STAI-Y"
+      ],
+      "publisher": "Mind Garden",
+      "description": "Measures state (situational) and trait (general) anxiety with separate scales.",
+      "indices": {
+        "State Anxiety": "Current anxiety level.",
+        "Trait Anxiety": "General anxious disposition."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Raw totals → T/percentiles; separate norms for State and Trait.",
+        "subtests": "Item Likert 1–4; descriptive."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "PCL-5": {
+      "name": "PTSD Checklist for DSM-5",
+      "aliases": [
+        "PCL5"
+      ],
+      "publisher": "U.S. Dept. of Veterans Affairs",
+      "description": "20-item self-report of PTSD symptoms across DSM-5 clusters.",
+      "indices": {
+        "Total": "Sum across intrusion, avoidance, cognition/mood, arousal clusters."
+      },
+      "subtests": {
+        "Cluster B": "Intrusion symptoms.",
+        "Cluster C": "Avoidance.",
+        "Cluster D": "Negative alterations in cognitions/mood.",
+        "Cluster E": "Arousal/reactivity."
+      },
+      "scoring": {
+        "indices": "Raw total (0–80) with recommended cut-scores; cluster criteria for DSM-5.",
+        "subtests": "Item Likert 0–4; cluster sums inform criteria."
+      },
+      "scoreTypes": [
+        "tscore",
+        "raw"
+      ]
+    },
+    "AUDIT": {
+      "name": "Alcohol Use Disorders Identification Test",
+      "aliases": [
+        "AUDIT-C",
+        "AUDIT C"
+      ],
+      "publisher": "WHO",
+      "description": "10-item alcohol screening tool; AUDIT-C is 3-item consumption subset.",
+      "indices": {
+        "Total": "Total severity; AUDIT-C for consumption."
+      },
+      "subtests": {
+        "AUDIT-C": "Consumption frequency/quantity/binge."
+      },
+      "scoring": {
+        "indices": "Raw total (0–40) and AUDIT-C (0–12) with cutoffs by sex/setting.",
+        "subtests": "Item Likert 0–4; descriptive."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "DAST-10": {
+      "name": "Drug Abuse Screening Test-10",
+      "aliases": [
+        "DAST"
+      ],
+      "publisher": "Owsley/Adapted",
+      "description": "10-item screener for drug use consequences and problems.",
+      "indices": {
+        "Total": "Global indicator of drug-related problems."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Raw total (0–10) with risk bands.",
+        "subtests": "Binary/ordinal items; descriptive."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "ASRS-v1.1": {
+      "name": "Adult ADHD Self-Report Scale v1.1",
+      "aliases": [
+        "ASRS"
+      ],
+      "publisher": "WHO/Harvard",
+      "description": "18-item ADHD screener; Part A (6 items) is a quick screen.",
+      "indices": {
+        "Total": "ADHD symptom burden; Part A is sensitive screener."
+      },
+      "subtests": {
+        "Part A": "6-item screener.",
+        "Part B": "12-item symptom checklist."
+      },
+      "scoring": {
+        "indices": "Symptom-count thresholds and raw frequency rules; Part A screening rule.",
+        "subtests": "Item frequency 0–4; descriptive."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "ASRS": {
+      "name": "Adult ADHD Self-Report Scale",
+      "aliases": [
+        "ASRS",
+        "ADHD Rating Scale",
+        "ASRS-v1.1"
+      ],
+      "publisher": "World Health Organization (WHO) / Kessler et al.",
+      "description": "Brief self-report screening tool for ADHD symptoms in adults, based on DSM criteria.",
+      "indices": {
+        "Parts": "Part A – 6 screening items; Part B – 12 additional items for full symptom range."
+      },
+      "subtests": {
+        "Inattention": "Difficulty sustaining attention, organization problems, distractibility.",
+        "Hyperactivity/Impulsivity": "Restlessness, talking excessively, impulsive actions or speech."
+      },
+      "scoring": {
+        "indices": "Each item rated 0–4 (Never–Very Often); 4+ endorsed in Part A suggests ADHD symptom likelihood.",
+        "subtests": "Item frequencies converted to symptom counts; no normed T-scores."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "BASC-3": {
+      "name": "Behavior Assessment System for Children, Third Edition",
+      "aliases": [
+        "BASC3"
+      ],
+      "publisher": "Pearson",
+      "description": "Multisource rating scales (Parent, Teacher, Self) assessing behavior/emotions.",
+      "indices": {
+        "Externalizing": "Hyperactivity, aggression, conduct problems.",
+        "Internalizing": "Anxiety, depression, somatization.",
+        "Behavioral Symptoms Index": "Global dysregulation composite.",
+        "Adaptive Skills": "Social and functional strengths."
+      },
+      "subtests": {
+        "Aggression": "Physical/verbal aggression.",
+        "Anxiety": "Worry/fear.",
+        "Attention Problems": "Distractibility/poor focus.",
+        "Atypicality": "Unusual behaviors/thoughts.",
+        "Conduct Problems": "Rule-breaking/oppositional.",
+        "Depression": "Sadness/hopelessness.",
+        "Hyperactivity": "Overactive/impulsive.",
+        "Learning Problems": "Academic difficulties.",
+        "Somatization": "Unexplained physical complaints.",
+        "Withdrawal": "Social isolation.",
+        "Activities of Daily Living": "Self-care skills.",
+        "Adaptability": "Flexibility with change.",
+        "Functional Communication": "Express needs/ideas.",
+        "Leadership": "Influence/initiative.",
+        "Social Skills": "Prosocial interaction.",
+        "Study Skills": "Organization/time use.",
+        "Anger Control": "Regulate anger.",
+        "Bullying": "Aggressor/victim behavior.",
+        "Developmental Social Disorders": "Autism-like social issues.",
+        "Emotional Self-Control": "Regulate emotions.",
+        "Executive Functioning": "Plan/organize/self-monitor.",
+        "Negative Emotionality": "Tendency to negative mood.",
+        "Resiliency": "Recover from stress."
+      },
+      "scoring": {
+        "indices": "T-scores (M=50, SD=10) and percentiles.",
+        "subtests": "T-scores (M=50, SD=10)."
+      },
+      "scoreTypes": [
+        "tscore",
+        "percentile"
+      ]
+    },
+    "CBCL": {
+      "name": "Child Behavior Checklist (ASEBA)",
+      "aliases": [
+        "YSR",
+        "TRF",
+        "ASEBA"
+      ],
+      "publisher": "ASEBA",
+      "description": "Parent/Teacher/Youth rating forms yielding syndrome and broadband scales.",
+      "indices": {
+        "Internalizing": "Anxious/Depressed, Withdrawn/Depressed, Somatic.",
+        "Externalizing": "Rule-Breaking, Aggressive."
+      },
+      "subtests": {
+        "Anxious/Depressed": "Worry/sadness.",
+        "Withdrawn/Depressed": "Social withdrawal/low activity.",
+        "Somatic Complaints": "Physical symptoms.",
+        "Social Problems": "Peer issues/immaturity.",
+        "Thought Problems": "Odd thoughts/obsessions.",
+        "Attention Problems": "Inattention/overactivity.",
+        "Rule-Breaking": "Antisocial acts.",
+        "Aggressive Behavior": "Hostility/anger."
+      },
+      "scoring": {
+        "indices": "T-scores (50/10) with clinical cut ranges.",
+        "subtests": "T-scores (50/10)."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "SDQ": {
+      "name": "Strengths and Difficulties Questionnaire",
+      "aliases": [],
+      "publisher": "YouthinMind",
+      "description": "Brief child behavioral screener; emotions, conduct, hyperactivity, peer, prosocial.",
+      "indices": {
+        "Total Difficulties": "Sum of four problem domains (excludes prosocial)."
+      },
+      "subtests": {
+        "Emotional": "Worry/sadness/fears.",
+        "Conduct": "Rule-breaking/oppositional.",
+        "Hyperactivity": "Restless/inattention.",
+        "Peer Problems": "Friendship/peer relations.",
+        "Prosocial": "Helping/sharing/cooperation."
+      },
+      "scoring": {
+        "indices": "Raw totals → banded norms.",
+        "subtests": "Domain raw totals → bands; optional percentiles."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "CDI-2": {
+      "name": "Children's Depression Inventory-2",
+      "aliases": [
+        "CDI2",
+        "CDI"
+      ],
+      "publisher": "MHS (Multi-Health Systems)",
+      "description": "Self-report measure of depressive symptoms in children/adolescents ages 7-17.",
+      "indices": {
+        "Total": "Overall depressive symptom severity."
+      },
+      "subtests": {
+        "Negative Mood": "Sadness, tearfulness, low mood.",
+        "Interpersonal Problems": "Social withdrawal, peer conflicts.",
+        "Ineffectiveness": "Feelings of incompetence, low self-worth.",
+        "Anhedonia": "Loss of interest/pleasure.",
+        "Negative Self-Esteem": "Self-criticism, guilt."
+      },
+      "scoring": {
+        "indices": "T-scores (M=50, SD=10) and percentiles; clinical cutoffs available.",
+        "subtests": "T-scores (M=50, SD=10); raw scores converted to T-scores."
+      },
+      "scoreTypes": [
+        "tscore",
+        "percentile",
+        "raw"
+      ]
+    },
+    "RCMAS-2": {
+      "name": "Revised Children's Manifest Anxiety Scale, Second Edition",
+      "aliases": [
+        "RCMAS2",
+        "RCMAS"
+      ],
+      "publisher": "WPS (Western Psychological Services)",
+      "description": "Self-report measure of anxiety symptoms in children/adolescents ages 6-19.",
+      "indices": {
+        "Total Anxiety": "Overall anxiety symptom severity.",
+        "Physiological Anxiety": "Physical symptoms of anxiety.",
+        "Worry": "Cognitive anxiety and worry.",
+        "Social Anxiety": "Social fears and concerns."
+      },
+      "subtests": {
+        "Physiological": "Physical anxiety symptoms (sweating, racing heart).",
+        "Worry/Oversensitivity": "Excessive worry and sensitivity.",
+        "Social Concerns/Concentration": "Social anxiety and concentration difficulties.",
+        "Lie Scale": "Social desirability/defensiveness."
+      },
+      "scoring": {
+        "indices": "T-scores (M=50, SD=10) and percentiles; clinical cutoffs available.",
+        "subtests": "T-scores (M=50, SD=10); raw scores converted to T-scores."
+      },
+      "scoreTypes": [
+        "tscore",
+        "percentile",
+        "raw"
+      ]
+    },
+    "Vanderbilt ADHD Rating Scales": {
+      "name": "Vanderbilt ADHD Diagnostic Rating Scale",
+      "aliases": [
+        "VADRS",
+        "Vanderbilt",
+        "Vanderbilt Rating Scales"
+      ],
+      "publisher": "American Academy of Pediatrics / Wolraich et al.",
+      "description": "Parent and teacher rating scales for ADHD symptoms and related behaviors in children ages 6-12.",
+      "indices": {
+        "Inattention": "ADHD inattentive symptoms.",
+        "Hyperactivity/Impulsivity": "ADHD hyperactive/impulsive symptoms.",
+        "ODD": "Oppositional defiant disorder symptoms.",
+        "Conduct Problems": "Conduct disorder symptoms.",
+        "Anxiety/Depression": "Internalizing symptoms.",
+        "Academic Performance": "School functioning."
+      },
+      "subtests": {
+        "Inattention Items": "Nine DSM inattention symptoms.",
+        "Hyperactivity/Impulsivity Items": "Nine DSM hyperactivity/impulsivity symptoms.",
+        "ODD Items": "Oppositional defiant behaviors.",
+        "Conduct Items": "Rule-breaking behaviors.",
+        "Anxiety Items": "Anxiety symptoms.",
+        "Depression Items": "Depressive symptoms.",
+        "Academic Performance": "Reading, math, writing performance ratings."
+      },
+      "scoring": {
+        "indices": "Symptom count thresholds (6+ for diagnosis); performance ratings 1-5.",
+        "subtests": "Each item rated 0-3 (Never/Occasionally/Often/Very Often); performance items 1-5."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    }
+  },
+  "cognitive": {
+    "WAIS-IV": {
+      "name": "Wechsler Adult Intelligence Scale – Fourth Edition",
+      "aliases": [
+        "WAIS",
+        "WAIS-4"
+      ],
+      "publisher": "Pearson",
+      "description": "Adult intellectual ability; indices: VCI, PRI, WMI, PSI; FSIQ.",
+      "indices": {
+        "VCI": "Verbal reasoning, concept formation, knowledge.",
+        "PRI": "Visual-spatial analysis and fluid reasoning.",
+        "WMI": "Attention and mental manipulation.",
+        "PSI": "Speed/accuracy of visual scanning and coding."
+      },
+      "subtests": {
+        "Vocabulary": "Word knowledge/verbal concepts.",
+        "Similarities": "Abstract verbal reasoning.",
+        "Information": "Acquired factual knowledge.",
+        "Block Design": "Timed visual-spatial construction.",
+        "Matrix Reasoning": "Nonverbal pattern completion.",
+        "Visual Puzzles": "Mental rotation/analysis.",
+        "Digit Span": "Auditory attention/WMem (Fwd/Back/Seq).",
+        "Arithmetic": "Mental math under time.",
+        "Coding": "Symbol-digit transcription speed.",
+        "Symbol Search": "Visual scanning speed."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15) incl. FSIQ.",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "WAIS-V": {
+      "name": "Wechsler Adult Intelligence Scale – Fifth Edition",
+      "aliases": [
+        "WAIS-5"
+      ],
+      "publisher": "Pearson",
+      "description": "Adult intellectual ability; indices: VCI, VSI, FRI, WMI, PSI; FSIQ.",
+      "indices": {
+        "VCI": "Verbal reasoning, concept formation, knowledge.",
+        "VSI": "Visual-spatial analysis and construction.",
+        "FRI": "Fluid reasoning and inductive/deductive reasoning.",
+        "WMI": "Attention and mental manipulation.",
+        "PSI": "Speed/accuracy of visual scanning and coding."
+      },
+      "subtests": {
+        "Vocabulary": "Word knowledge/verbal concepts.",
+        "Similarities": "Abstract verbal reasoning.",
+        "Information": "Acquired factual knowledge.",
+        "Block Design": "Timed visual-spatial construction.",
+        "Visual Puzzles": "Mental rotation/analysis.",
+        "Figure Weights": "Quantitative balance reasoning.",
+        "Matrix Reasoning": "Nonverbal pattern completion.",
+        "Digit Span": "Auditory attention/WMem (Fwd/Back/Seq).",
+        "Arithmetic": "Mental math under time.",
+        "Picture Span": "Visual working memory.",
+        "Coding": "Symbol-digit transcription speed.",
+        "Symbol Search": "Visual scanning speed."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15) incl. FSIQ.",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "WISC-V": {
+      "name": "Wechsler Intelligence Scale for Children – Fifth Edition",
+      "aliases": [
+        "WISC",
+        "WISC-5"
+      ],
+      "publisher": "Pearson",
+      "description": "Child intellectual ability across primary index scales; FSIQ and ancillary indices.",
+      "indices": {
+        "VCI": "Verbal reasoning/knowledge.",
+        "VSI": "Constructional/spatial analysis.",
+        "FRI": "Inductive/deductive reasoning.",
+        "WMI": "Attention/mental manipulation.",
+        "PSI": "Speeded visual scanning/coding."
+      },
+      "subtests": {
+        "Similarities": "Abstract verbal reasoning.",
+        "Vocabulary": "Word knowledge/expression.",
+        "Block Design": "Timed block constructions.",
+        "Visual Puzzles": "Mental rotation of shapes.",
+        "Matrix Reasoning": "Pattern completion.",
+        "Figure Weights": "Quantitative balance reasoning.",
+        "Digit Span": "Auditory working memory.",
+        "Picture Span": "Visual working memory.",
+        "Coding": "Symbol transcription speed.",
+        "Symbol Search": "Target symbol scanning."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15) incl. FSIQ.",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "WPPSI-IV": {
+      "name": "Wechsler Preschool and Primary Scale of Intelligence – Fourth Edition",
+      "aliases": [
+        "WPPSI"
+      ],
+      "publisher": "Pearson",
+      "description": "Preschool cognitive abilities across verbal, visual-spatial, fluid reasoning, working memory, processing speed.",
+      "indices": {
+        "VCI": "Verbal concept knowledge.",
+        "VSI": "Constructional/spatial analysis.",
+        "FRI": "Nonverbal reasoning.",
+        "WMI": "Short-term/working memory.",
+        "PSI": "Speeded visual tasks."
+      },
+      "subtests": {
+        "Information": "General knowledge.",
+        "Similarities": "Verbal concept formation.",
+        "Receptive Vocabulary": "Point-to-picture comprehension.",
+        "Picture Naming": "Expressive naming.",
+        "Block Design": "Timed constructions.",
+        "Object Assembly/Visual Puzzles": "Visual analysis/assembly.",
+        "Matrix Reasoning": "Pattern reasoning.",
+        "Picture Concepts": "Conceptual grouping.",
+        "Picture Memory": "Immediate picture recall.",
+        "Zoo Locations": "Spatial location memory.",
+        "Bug Search": "Visual search/cancellation.",
+        "Cancellation": "Mark targets among distractors.",
+        "Animal Coding": "Symbol association speed."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15).",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "Stanford-Binet-5": {
+      "name": "Stanford–Binet Intelligence Scales, Fifth Edition",
+      "aliases": [
+        "SB-5",
+        "SB5"
+      ],
+      "publisher": "Riverside/Pro-Ed",
+      "description": "Measures five factors across verbal and nonverbal domains; yields Full Scale.",
+      "indices": {
+        "Factors": "Fluid Reasoning, Knowledge, Quantitative Reasoning, Visual-Spatial, Working Memory (verbal + nonverbal)."
+      },
+      "subtests": {
+        "Verbal FR": "Explain analogies/rules.",
+        "Nonverbal FR": "Pattern analysis.",
+        "Verbal Knowledge": "Vocabulary/facts.",
+        "Nonverbal Knowledge": "Picture absurdities/ID.",
+        "Verbal Quantitative": "Story math reasoning.",
+        "Nonverbal Quantitative": "Pattern number concepts.",
+        "Verbal VS": "Describe spatial relations.",
+        "Nonverbal VS": "Form board/route finding.",
+        "Verbal WM": "Sentence memory/last word.",
+        "Nonverbal WM": "Block/picture span."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15) including FSIQ, NVIQ, VIQ.",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "KABC-II": {
+      "name": "Kaufman Assessment Battery for Children, Second Edition",
+      "aliases": [
+        "KABC2"
+      ],
+      "publisher": "Pearson",
+      "description": "Cognitive processing battery emphasizing sequential/simultaneous processing and learning.",
+      "indices": {
+        "Sequential Processing": "Stepwise processing and STM.",
+        "Simultaneous Processing": "Integrate visual-spatial info.",
+        "Learning Ability": "Associative learning/recall.",
+        "Planning Ability": "Novel problem solving/strategy.",
+        "Knowledge": "Crystallized knowledge."
+      },
+      "subtests": {
+        "Number Recall": "Repeat number sequences.",
+        "Word Order": "Point to pictured sequences.",
+        "Triangles": "Assemble tiles to match designs.",
+        "Pattern Reasoning": "Complete visual patterns.",
+        "Rover": "Plan efficient routes.",
+        "Atlantis": "Learn/recall novel names.",
+        "Rebus": "Learn/recall pictorial codes.",
+        "Story Completion": "Choose picture to complete story.",
+        "Expressive Vocabulary": "Name pictured objects.",
+        "Riddles": "Solve verbal riddles."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15).",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "DAS-II": {
+      "name": "Differential Ability Scales, Second Edition",
+      "aliases": [
+        "DAS2"
+      ],
+      "publisher": "Pearson",
+      "description": "Child cognitive assessment with verbal, nonverbal reasoning, and spatial clusters.",
+      "indices": {
+        "GCA": "General Conceptual Ability (overall).",
+        "Verbal": "Verbal knowledge/reasoning.",
+        "Nonverbal Reasoning": "Pattern/inductive reasoning.",
+        "Spatial": "Constructional/spatial analysis."
+      },
+      "subtests": {
+        "Word Definitions": "Explain meanings of words.",
+        "Verbal Similarities": "State relationships among words.",
+        "Matrices": "Complete visual patterns.",
+        "Seq & Quant Reasoning": "Number/sequence logic.",
+        "Pattern Construction": "Recreate designs with blocks/tiles.",
+        "Copying": "Copy figures of increasing complexity."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15).",
+        "subtests": "Scaled/T-scores per manual (typ. 10/3 or T 50/10)."
+      },
+      "scoreTypes": [
+        "tscore",
+        "standard",
+        "scaled"
+      ]
+    },
+    "Leiter-3": {
+      "name": "Leiter International Performance Scale, Third Edition",
+      "aliases": [
+        "Leiter3"
+      ],
+      "publisher": "Stoelting",
+      "description": "Nonverbal cognitive assessment; language-minimized administration.",
+      "indices": {
+        "Nonverbal IQ": "Overall nonverbal reasoning/visualization.",
+        "Attention/Memory": "Sustained attention and short-term memory."
+      },
+      "subtests": {
+        "Figure Ground": "Find targets among distractors.",
+        "Form Completion": "Identify missing picture parts.",
+        "Classification/Analogies": "Group/infer relations.",
+        "Sequential Order": "Arrange items logically.",
+        "Repeated Patterns": "Complete sequences.",
+        "Memory Span": "Nonverbal span forward/backward."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15).",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "RBANS": {
+      "name": "Repeatable Battery for the Assessment of Neuropsychological Status",
+      "aliases": [],
+      "publisher": "PAR",
+      "description": "Brief neuropsych battery with five index scores for adults/older adults.",
+      "indices": {
+        "Immediate Memory": "List/Story immediate recall.",
+        "Visuospatial/Constructional": "Figure Copy/Line Orientation.",
+        "Language": "Naming/Semantic Fluency.",
+        "Attention": "Digit Span/Coding.",
+        "Delayed Memory": "List/Story/Figure recall/recognition."
+      },
+      "subtests": {
+        "List Learning": "Verbal list learning over trials.",
+        "Story Memory": "Immediate story recall.",
+        "Figure Copy": "Copy complex figure.",
+        "Line Orientation": "Match angles.",
+        "Picture Naming": "Name pictured objects.",
+        "Semantic Fluency": "Category word fluency.",
+        "Digit Span": "Repeat numbers.",
+        "Coding": "Symbol-number speed.",
+        "List Recall": "Delayed list recall.",
+        "List Recognition": "Recognize list words.",
+        "Story Recall": "Delayed story recall.",
+        "Figure Recall": "Delayed figure reproduction."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15).",
+        "subtests": "Scaled scores (10/3)."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "MoCA": {
+      "name": "Montreal Cognitive Assessment",
+      "aliases": [],
+      "publisher": "MoCA Institute",
+      "description": "Brief cognitive screen for MCI/dementia; multiple domains.",
+      "indices": {
+        "Total": "Overall cognitive screen 0–30."
+      },
+      "subtests": {
+        "Visuospatial/Executive": "Trails, cube, clock.",
+        "Naming": "Name animals.",
+        "Memory": "Learn 5 words.",
+        "Attention": "Span, vigilance, serial 7s.",
+        "Language": "Repeat sentences; fluency.",
+        "Abstraction": "Similarities.",
+        "Delayed Recall": "Recall 5 words.",
+        "Orientation": "Date/place/time."
+      },
+      "scoring": {
+        "indices": "Raw total (0–30); +1 for ≤12 years education.",
+        "subtests": "Raw item/domain points; no separate norms."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "MMSE": {
+      "name": "Mini-Mental State Examination",
+      "aliases": [],
+      "publisher": "PAR",
+      "description": "Brief cognitive screen for orientation, registration/recall, attention, language, visuoconstruction.",
+      "indices": {
+        "Total": "Overall screen 0–30."
+      },
+      "subtests": {
+        "Orientation": "Time/place.",
+        "Registration": "Immediate 3-word recall.",
+        "Attention & Calculation": "Serial 7s or WORLD.",
+        "Recall": "Delayed 3-word recall.",
+        "Language": "Naming, repetition, commands, reading, writing.",
+        "Copying": "Intersecting pentagons."
+      },
+      "scoring": {
+        "indices": "Raw total (0–30) with cut ranges.",
+        "subtests": "Raw points; no separate norms."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "TONI-4": {
+      "name": "Test of Nonverbal Intelligence – Fourth Edition",
+      "aliases": [
+        "TONI4"
+      ],
+      "publisher": "Pro-Ed",
+      "description": "Language-free measure of abstract/figural problem solving.",
+      "indices": {
+        "NVIQ": "Nonverbal reasoning ability."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Standard scores (100/15).",
+        "subtests": "Item raw → total; no subtest norms."
+      },
+      "scoreTypes": [
+        "standard",
+        "raw"
+      ]
+    },
+    "WJ-IV": {
+      "name": "Woodcock-Johnson IV Tests of Cognitive Abilities",
+      "aliases": [
+        "WJ4 COG",
+        "WJ-IV COG",
+        "Woodcock-Johnson IV COG"
+      ],
+      "publisher": "Riverside",
+      "description": "Comprehensive cognitive ability battery assessing intellectual functioning across multiple CHC theory domains.",
+      "indices": {
+        "GIA": "General Intellectual Ability (overall cognitive ability).",
+        "Gf-Gc Composite": "Fluid reasoning and crystallized intelligence.",
+        "Brief Intellectual Ability": "Quick estimate of overall ability."
+      },
+      "subtests": {
+        "Oral Vocabulary": "Expressive vocabulary knowledge.",
+        "Number Series": "Quantitative reasoning.",
+        "Verbal Attention": "Auditory attention and working memory.",
+        "Letter-Pattern Matching": "Visual processing speed.",
+        "Phonological Processing": "Phonological awareness.",
+        "Story Recall": "Auditory memory and comprehension.",
+        "Visualization": "Spatial relations and visualization.",
+        "General Information": "Crystallized knowledge.",
+        "Concept Formation": "Categorical reasoning.",
+        "Numbers Reversed": "Working memory span.",
+        "Number-Pattern Matching": "Processing speed.",
+        "Nonword Repetition": "Phonological memory.",
+        "Visual-Auditory Learning": "Associative memory.",
+        "Picture Recognition": "Visual memory.",
+        "Analysis-Synthesis": "Logical reasoning.",
+        "Object-Number Sequencing": "Working memory.",
+        "Pair Cancellation": "Attention and processing speed.",
+        "Memory for Words": "Auditory memory span.",
+        "Planning": "Planning and organization."
+      },
+      "scoring": {
+        "indices": "Standard scores (M=100, SD=15) and W-scores; percentiles.",
+        "subtests": "Standard scores (M=100, SD=15); W-scores for growth measurement."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile"
+      ]
+    }
+  },
+  "memory_learning": {
+    "WMS-IV": {
+      "name": "Wechsler Memory Scale – Fourth Edition",
+      "aliases": [
+        "WMS",
+        "WMS-4"
+      ],
+      "publisher": "Pearson",
+      "description": "Adult memory battery with auditory, visual, immediate, delayed indices.",
+      "indices": {
+        "AMI": "Auditory memory (stories/pairs).",
+        "VMI": "Visual memory (designs/figures).",
+        "IMI": "Immediate recall across modalities.",
+        "DMI": "Delayed recall across modalities.",
+        "WMI": "Working memory (attention/manipulation)."
+      },
+      "subtests": {
+        "Logical Memory": "Immediate/delayed story recall.",
+        "Verbal Paired Associates": "Learn/recall word pairs.",
+        "Designs": "Immediate/delayed visual designs.",
+        "Visual Reproduction": "Copy/recall geometric figures.",
+        "Symbol Span": "Visual span of symbols.",
+        "Spatial Addition": "Manipulate spatial positions.",
+        "Brief Cognitive Status Exam": "Optional orientation/mental control/recall."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15).",
+        "subtests": "Scaled (10/3); raw→scaled by age."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled",
+        "raw"
+      ]
+    },
+    "CVLT-3": {
+      "name": "California Verbal Learning Test – Third Edition",
+      "aliases": [
+        "CVLT3"
+      ],
+      "publisher": "Pearson",
+      "description": "Verbal list-learning with immediate, short/long delay, recognition measures.",
+      "indices": {
+        "Learning": "Trials 1–5 learning slope/total.",
+        "Recall": "Short/long delay free/cued.",
+        "Recognition": "Hits/false positives/d'."
+      },
+      "subtests": {
+        "Trial Totals": "Words recalled per trial (1–5).",
+        "Short Delay Free/Cued": "Immediate post-interference recall.",
+        "Long Delay Free/Cued": "Recall after 20–30 min.",
+        "Recognition": "Yes/No with foils; discriminability."
+      },
+      "scoring": {
+        "indices": "T-scores (50/10) / z / percentiles.",
+        "subtests": "Raw counts → derived metrics; base rates provided."
+      },
+      "scoreTypes": [
+        "tscore",
+        "percentile",
+        "raw"
+      ]
+    },
+    "RAVLT": {
+      "name": "Rey Auditory Verbal Learning Test",
+      "aliases": [],
+      "publisher": "Various",
+      "description": "Five-trial list-learning with interference list, immediate/delayed recall, recognition.",
+      "indices": {
+        "Learning": "Total Trials 1–5.",
+        "Interference": "List B decrement.",
+        "Recall": "Immediate and delayed.",
+        "Recognition": "Yes/No discriminability."
+      },
+      "subtests": {
+        "Trials 1–5": "Learning curve across trials.",
+        "List B": "Interference list.",
+        "Immediate Recall": "Recall after List B.",
+        "Delayed Recall": "Recall after delay.",
+        "Recognition": "Recognition with foils."
+      },
+      "scoring": {
+        "indices": "T/z/percentiles by age/sex/education.",
+        "subtests": "Raw → derived norms."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "ROCF": {
+      "name": "Rey–Osterrieth Complex Figure",
+      "aliases": [
+        "RCFT"
+      ],
+      "publisher": "PAR",
+      "description": "Complex figure copy with immediate/delayed recall; visuoconstruction and visual memory.",
+      "indices": {
+        "Copy": "Visuoconstruction accuracy/organization.",
+        "Immediate Recall": "Short-delay memory for figure.",
+        "Delayed Recall": "Long-delay memory for figure.",
+        "Recognition": "Yes/No element recognition."
+      },
+      "subtests": {
+        "Copy": "Draw figure from model.",
+        "Immediate Recall": "Draw from memory (3–5 min).",
+        "Delayed Recall": "Draw from memory (20–30 min).",
+        "Recognition": "Identify figure elements."
+      },
+      "scoring": {
+        "indices": "Scaled/T-scores from raw points by age.",
+        "subtests": "Raw condition scores → norms; qualitative strategy noted."
+      },
+      "scoreTypes": [
+        "tscore",
+        "raw"
+      ]
+    },
+    "HVLT-R": {
+      "name": "Hopkins Verbal Learning Test–Revised",
+      "aliases": [
+        "HVLT"
+      ],
+      "publisher": "PAR",
+      "description": "Brief list-learning; immediate/delayed recall and recognition discrimination.",
+      "indices": {
+        "Total Recall": "Sum of three learning trials.",
+        "Delayed Recall": "Recall after delay.",
+        "Retention": "Proportion retained.",
+        "Recognition Discrimination": "Hits − false alarms."
+      },
+      "subtests": {
+        "Trials 1–3": "Learning across three trials.",
+        "Delayed Recall": "Recall after 20–25 min.",
+        "Recognition": "Yes/No list with foils."
+      },
+      "scoring": {
+        "indices": "T/z/percentiles by age (some education adjustments).",
+        "subtests": "Raw counts → derived indices."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    }
+  },
+  "attention_executive": {
+    "D-KEFS": {
+      "name": "Delis–Kaplan Executive Function System",
+      "aliases": [
+        "DKEFS"
+      ],
+      "publisher": "Pearson",
+      "description": "Executive function battery (flexibility, inhibition, problem solving, fluency).",
+      "indices": {},
+      "subtests": {
+        "Trail Making": "Visual sequencing/set-shifting (5 conditions).",
+        "Verbal Fluency": "Phonemic/semantic/switching fluency.",
+        "Color-Word Interference": "Stroop inhibition/switching.",
+        "Sorting": "Concept formation/description.",
+        "Tower": "Planning/rule-guided problem solving.",
+        "Design Fluency": "Nonverbal fluency/flexibility."
+      },
+      "scoring": {
+        "indices": "T/Scaled depending on measure.",
+        "subtests": "Scaled (10/3); times/errors → T."
+      },
+      "scoreTypes": [
+        "scaled"
+      ]
+    },
+    "TMT": {
+      "name": "Trail Making Test (A & B)",
+      "aliases": [
+        "Trails"
+      ],
+      "publisher": "Reitan/Various",
+      "description": "Part A: visual scanning/speed; Part B: set-shifting and flexibility.",
+      "indices": {
+        "Part A": "Visual scanning/motor speed.",
+        "Part B": "Cognitive flexibility/set shifting."
+      },
+      "subtests": {
+        "Part A": "Connect numbers in order.",
+        "Part B": "Alternate numbers and letters."
+      },
+      "scoring": {
+        "indices": "Completion time/errors → T/percentiles by age/education.",
+        "subtests": "Raw seconds/errors."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "Trails": {
+      "name": "Trail Making Test (Parts A and B)",
+      "aliases": [
+        "TMT",
+        "Trails",
+        "TMT-A",
+        "TMT-B"
+      ],
+      "publisher": "Reitan Neuropsychology Laboratory / PAR distribution",
+      "description": "Timed test assessing visual attention, sequencing, processing speed, and cognitive flexibility across two parts.",
+      "indices": {
+        "Primary": "Part A – visual scanning and psychomotor speed; Part B – set-shifting and divided attention."
+      },
+      "subtests": {
+        "TMT-A": "Connect numbers 1–25 in order; measures visual scanning and motor speed.",
+        "TMT-B": "Alternate numbers and letters (1–A–2–B...); measures cognitive flexibility and set-shifting."
+      },
+      "scoring": {
+        "indices": "Completion time (seconds) and errors; age-corrected scaled scores (M=10, SD=3).",
+        "subtests": "Longer time or more errors indicate reduced efficiency in attention or executive function."
+      },
+      "scoreTypes": [
+        "scaled"
+      ]
+    },
+    "Stroop": {
+      "name": "Stroop Color–Word Test",
+      "aliases": [
+        "Stroop",
+        "SCWT",
+        "Stroop Test"
+      ],
+      "publisher": "PAR, Inc. / Golden version",
+      "description": "Measure of selective attention, processing speed, and cognitive inhibition requiring naming ink colors while suppressing automatic reading.",
+      "indices": {
+        "Core": "Word, Color, Color–Word conditions; Interference score derived from performance differences."
+      },
+      "subtests": {
+        "Word": "Read color words printed in black ink.",
+        "Color": "Name blocks of colored Xs.",
+        "Color–Word": "Name the ink color of incongruent color words (e.g., the word RED printed in blue ink).",
+        "Interference": "Derived score reflecting inhibition control and cognitive flexibility."
+      },
+      "scoring": {
+        "indices": "Raw scores (items completed/time) converted to T-scores (50/10).",
+        "subtests": "Interference T-score indicates efficiency of inhibitory control; lower scores suggest deficits."
+      },
+      "scoreTypes": [
+        "tscore",
+        "raw"
+      ]
+    },
+    "WCST": {
+      "name": "Wisconsin Card Sorting Test",
+      "aliases": [],
+      "publisher": "PAR",
+      "description": "Concept formation and set-shifting with perseverative error indices.",
+      "indices": {
+        "Categories": "Number of concepts achieved.",
+        "Perseverative Errors": "Tendency to persist with prior rule.",
+        "Nonperseverative Errors": "Other mistakes.",
+        "Failure to Maintain Set": "Breaks in consistent sorting."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "T/percentiles by age/education.",
+        "subtests": "Raw counts → norms."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "CPT-3": {
+      "name": "Conners Continuous Performance Test 3rd Ed.",
+      "aliases": [
+        "CPT3"
+      ],
+      "publisher": "MHS",
+      "description": "Sustained/selective attention, vigilance, and response inhibition.",
+      "indices": {
+        "Detectability (d')": "Target vs nontarget discrimination.",
+        "Omissions": "Missed targets (inattention).",
+        "Commissions": "Responses to nontargets (impulsivity).",
+        "Hit RT": "Response speed.",
+        "Hit RT Var/SE": "Speed variability."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "T-scores (50/10) with interpretive ranges.",
+        "subtests": "Condition raw → derived indices."
+      },
+      "scoreTypes": [
+        "tscore",
+        "raw"
+      ]
+    },
+    "K-CPT-2": {
+      "name": "Conners Kiddie Continuous Performance Test – Second Edition",
+      "aliases": [
+        "K-CPT",
+        "KCPT",
+        "Kiddie CPT",
+        "Conners K-CPT 2"
+      ],
+      "publisher": "MHS",
+      "description": "Computerized test of sustained and selective attention designed for children aged 4–7. Evaluates response inhibition, vigilance, and reaction time consistency.",
+      "indices": {
+        "Omissions": "Number of missed targets — measure of inattention.",
+        "Commissions": "Responses to non-targets — measure of impulsivity.",
+        "Hit Reaction Time": "Average speed of correct responses.",
+        "Hit RT SE": "Consistency of response speed.",
+        "Variability": "Fluctuations in reaction time across the task.",
+        "Detectability (d')": "Ability to distinguish targets from non-targets.",
+        "Perseverations": "Anticipatory or repeated responses — may reflect impulsivity or motor restlessness."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Standard scores (M=50, SD=10) and percentiles by age group.",
+        "subtests": "No separate subtest norms."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile"
+      ]
+    },
+    "Tower of London": {
+      "name": "Tower of London",
+      "aliases": [],
+      "publisher": "Various",
+      "description": "Planning and problem solving with rule-governed moves.",
+      "indices": {
+        "Total Moves": "Efficiency of solutions.",
+        "Rule Violations": "Constraint breaks.",
+        "Total Time": "Time to complete."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Scaled/T from raw metrics.",
+        "subtests": "Raw counts/times."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    }
+  },
+  "processing_visual_motor": {
+    "Grooved Pegboard": {
+      "name": "Grooved Pegboard Test",
+      "aliases": [],
+      "publisher": "Lafayette",
+      "description": "Fine motor speed and dexterity; dominant and nondominant hands.",
+      "indices": {
+        "Dominant": "Manual dexterity dominant hand.",
+        "Nondominant": "Manual dexterity nondominant hand."
+      },
+      "subtests": {
+        "Dominant Hand": "Keyed peg placement.",
+        "Nondominant Hand": "Repeat with other hand."
+      },
+      "scoring": {
+        "indices": "Completion time → T/percentiles by age/sex; asymmetry noted.",
+        "subtests": "Raw seconds/drops."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "Beery VMI": {
+      "name": "Beery–Buktenica Developmental Test of Visual–Motor Integration",
+      "aliases": [
+        "VMI"
+      ],
+      "publisher": "Pearson",
+      "description": "Integration of visual perception and motor coordination.",
+      "indices": {
+        "VMI": "Copying geometric forms (integration).",
+        "VP": "Visual Perception supplement.",
+        "MC": "Motor Coordination supplement."
+      },
+      "subtests": {
+        "Visual-Motor Integration": "Copy sequenced forms.",
+        "Visual Perception": "Match forms without drawing.",
+        "Motor Coordination": "Trace within paths."
+      },
+      "scoring": {
+        "indices": "Standard 100/15 + percentiles; age equivalents.",
+        "subtests": "Raw totals → standard scores."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile",
+        "raw"
+      ]
+    },
+    "Bender-Gestalt II": {
+      "name": "Bender Visual–Motor Gestalt Test, Second Edition",
+      "aliases": [
+        "BGT-II"
+      ],
+      "publisher": "Riverside",
+      "description": "Visuomotor integration via design copy; neuro screening.",
+      "indices": {
+        "Copy": "Accuracy/organization of designs.",
+        "Recall": "Memory for designs (optional)."
+      },
+      "subtests": {
+        "Copy": "Reproduce nine designs.",
+        "Recall": "Draw designs from memory."
+      },
+      "scoring": {
+        "indices": "Standard/T depending on system; qualitative errors.",
+        "subtests": "Raw error/accuracy points → norms."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    }
+  },
+  "achievement_learning": {
+    "WIAT-4": {
+      "name": "Wechsler Individual Achievement Test – Fourth Edition",
+      "aliases": [],
+      "publisher": "Pearson",
+      "description": "Academic achievement across reading, writing, math, oral language.",
+      "indices": {
+        "Total Achievement": "Overall academic performance.",
+        "Reading": "Decoding/comprehension/fluency.",
+        "Written Expression": "Spelling/writing fluency/composition.",
+        "Mathematics": "Calculation and problem solving.",
+        "Oral Language": "Listening comprehension/oral expression."
+      },
+      "subtests": {
+        "Word Reading": "Untimed single-word reading.",
+        "Reading Comprehension": "Passage questions.",
+        "Pseudoword Decoding": "Decode nonsense words.",
+        "Oral Reading Fluency": "Timed accuracy/rate.",
+        "Spelling": "Dictated words.",
+        "Sentence Composition": "Combine/build sentences.",
+        "Essay Composition": "Essay to prompt.",
+        "Numerical Operations": "Written calculation.",
+        "Math Problem Solving": "Applied word problems.",
+        "Listening Comprehension": "Receptive oral language.",
+        "Oral Expression": "Expressive oral tasks."
+      },
+      "scoring": {
+        "indices": "Standard scores 100/15; percentiles; grade/age equivalents optional.",
+        "subtests": "Standard scores 100/15; some fluency provide rate scores."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile"
+      ]
+    },
+    "WJ-IV ACH": {
+      "name": "Woodcock–Johnson IV Tests of Achievement",
+      "aliases": [
+        "WJ4 Achievement"
+      ],
+      "publisher": "Riverside",
+      "description": "Comprehensive academic achievement battery across clusters.",
+      "indices": {
+        "Broad Reading": "Letter-word ID/passage comprehension/fluency.",
+        "Broad Mathematics": "Calculation/applied problems/math facts.",
+        "Broad Written Language": "Spelling/writing samples/fluency."
+      },
+      "subtests": {
+        "Letter-Word Identification": "Read isolated words.",
+        "Passage Comprehension": "Cloze comprehension.",
+        "Reading Fluency": "Timed sentence decisions.",
+        "Calculation": "Paper-pencil math.",
+        "Applied Problems": "Quantitative reasoning.",
+        "Math Facts Fluency": "Timed basic facts.",
+        "Spelling": "Dictated words.",
+        "Writing Samples": "Open-ended writing quality.",
+        "Sentence Reading Fluency": "Timed sentence comprehension.",
+        "Sentence Writing Fluency": "Timed sentence generation."
+      },
+      "scoring": {
+        "indices": "Standard scores 100/15 and W-scores; percentiles.",
+        "subtests": "SS 100/15; W-scores for growth."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile"
+      ]
+    },
+    "KTEA-3": {
+      "name": "Kaufman Test of Educational Achievement – Third Edition",
+      "aliases": [],
+      "publisher": "Pearson",
+      "description": "Achievement across reading, math, written/oral language.",
+      "indices": {
+        "Reading": "Decoding/fluency/comprehension.",
+        "Mathematics": "Computation/concepts/applications.",
+        "Written Language": "Spelling/written expression.",
+        "Oral Language": "Listening/oral expression."
+      },
+      "subtests": {
+        "Letter & Word Recognition": "Read real words.",
+        "Nonsense Word Decoding": "Decode pseudowords.",
+        "Reading Comprehension": "Answer passage questions.",
+        "Silent Reading Fluency": "Timed comprehension.",
+        "Math Concepts & Applications": "Applied problems.",
+        "Math Computation": "Computation.",
+        "Spelling": "Dictated spelling.",
+        "Written Expression": "Story/composition tasks.",
+        "Listening Comprehension": "Receptive oral.",
+        "Oral Expression": "Expressive oral."
+      },
+      "scoring": {
+        "indices": "Standard scores 100/15.",
+        "subtests": "Standard scores 100/15; some process scaled 10/3."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "CTOPP-2": {
+      "name": "Comprehensive Test of Phonological Processing – Second Edition",
+      "aliases": [],
+      "publisher": "Pro-Ed",
+      "description": "Phonological awareness, memory, rapid naming.",
+      "indices": {
+        "Phonological Awareness": "Manipulate speech sounds.",
+        "Phonological Memory": "Brief verbal storage.",
+        "Rapid Naming": "Speed of phonological retrieval."
+      },
+      "subtests": {
+        "Elision": "Remove parts of words.",
+        "Blending Words": "Combine sounds.",
+        "Phoneme Isolation": "Identify sounds.",
+        "Memory for Digits": "Recall digit sequences.",
+        "Nonword Repetition": "Repeat nonsense words.",
+        "Rapid Digit Naming": "Name digits quickly.",
+        "Rapid Letter Naming": "Name letters quickly.",
+        "Rapid Color/Object Naming": "Name colors/objects quickly."
+      },
+      "scoring": {
+        "indices": "Composite standard scores 100/15.",
+        "subtests": "Scaled 10/3."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled"
+      ]
+    },
+    "TOWRE-2": {
+      "name": "Test of Word Reading Efficiency – Second Edition",
+      "aliases": [],
+      "publisher": "Pro-Ed",
+      "description": "Timed sight word and phonemic decoding efficiency.",
+      "indices": {
+        "TOWRE Index": "Overall word reading efficiency."
+      },
+      "subtests": {
+        "SWE": "Sight Word Efficiency – timed real-word reading.",
+        "PDE": "Phonemic Decoding Efficiency – timed nonword decoding."
+      },
+      "scoring": {
+        "indices": "Index SS 100/15.",
+        "subtests": "Standard/Scaled per manual from raw correct in 45s."
+      },
+      "scoreTypes": [
+        "standard",
+        "raw"
+      ]
+    },
+    "GORT-5": {
+      "name": "Gray Oral Reading Test – Fifth Edition",
+      "aliases": [],
+      "publisher": "Pro-Ed",
+      "description": "Oral reading rate, accuracy, fluency, comprehension.",
+      "indices": {
+        "ORQ": "Oral Reading Quotient (overall)."
+      },
+      "subtests": {
+        "Rate": "Reading speed.",
+        "Accuracy": "Word-reading correctness.",
+        "Fluency": "Combined speed + accuracy.",
+        "Comprehension": "Questions about passages."
+      },
+      "scoring": {
+        "indices": "ORQ SS 100/15.",
+        "subtests": "Scaled (10/3) or SS depending on age band; raw→norms."
+      },
+      "scoreTypes": [
+        "standard",
+        "scaled",
+        "raw"
+      ]
+    },
+    "KeyMath-3": {
+      "name": "KeyMath-3 Diagnostic Assessment",
+      "aliases": [],
+      "publisher": "Pro-Ed",
+      "description": "Math diagnostic across Basic Concepts, Operations, Applications.",
+      "indices": {
+        "Basic Concepts": "Number/geometry/measurement foundations.",
+        "Operations": "Computation procedures.",
+        "Applications": "Problem solving/reasoning."
+      },
+      "subtests": {
+        "Numeration": "Number concepts/place value.",
+        "Algebra": "Patterns/relationships.",
+        "Geometry": "Shapes/spatial reasoning.",
+        "Measurement": "Length/time/money.",
+        "Data Analysis & Probability": "Graphs/chance.",
+        "Mental Computation & Estimation": "Approximate calculation.",
+        "Addition/Subtraction": "Basic operations.",
+        "Multiplication/Division": "Basic operations.",
+        "Problem Solving": "Applied problems."
+      },
+      "scoring": {
+        "indices": "Standard scores 100/15.",
+        "subtests": "Scaled/standard per manual; percentiles and grade equivalents."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile"
+      ]
+    },
+    "Nelson-Denny": {
+      "name": "Nelson–Denny Reading Test",
+      "aliases": [],
+      "publisher": "Riverside",
+      "description": "Reading vocabulary, comprehension, and rate for adolescents/adults.",
+      "indices": {
+        "Total": "Combined performance across domains."
+      },
+      "subtests": {
+        "Vocabulary": "Multiple-choice word meanings.",
+        "Comprehension": "Passage-based questions.",
+        "Reading Rate": "Words-per-minute with comprehension."
+      },
+      "scoring": {
+        "indices": "Scaled/stanine/percentiles; Grade Equivalents.",
+        "subtests": "Raw→scaled; rate in WPM with norms."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    }
+  },
+  "personality_psychopathology": {
+    "MMPI-3": {
+      "name": "Minnesota Multiphasic Personality Inventory-3",
+      "aliases": [
+        "MMPI3",
+        "MMPI-2-RF"
+      ],
+      "publisher": "University of Minnesota Press / Pearson distribution",
+      "description": "Broad adult personality/psychopathology inventory with extensive validity and substantive scales.",
+      "indices": {
+        "Validity": "L, K, F, Fp, Fs, FBS-r, VRIN, TRIN, RBS – under/overreporting and inconsistency.",
+        "Higher-Order": "EID (Emotional/Internalizing), THD (Thought Dysfunction), BXD (Behavioral/Externalizing).",
+        "RC Scales": "RCd Demoralization; RC1 Somatic Complaints; RC2 Low Positive Emotions; RC3 Cynicism; RC4 Antisocial Behavior; RC6 Ideas of Persecution; RC7 Dysfunctional Negative Emotions; RC8 Aberrant Experiences; RC9 Hypomanic Activation.",
+        "Specific": "Somatic/Neurological, Internalizing, Externalizing, and Interpersonal facets (brief content scales)."
+      },
+      "subtests": {
+        "L": "Lie/virtue claiming.",
+        "K": "Defensiveness/self-control.",
+        "F": "Infrequent psychopathology items.",
+        "VRIN": "Variable/inconsistent responding.",
+        "TRIN": "True/false response bias.",
+        "Fp": "Infrequent psychopathology (in patients).",
+        "Fs": "Somatic infrequency.",
+        "FBS-r": "Symptom validity/somatoform exaggeration.",
+        "RBS": "Response bias (cognitive complaints).",
+        "EID": "Internalizing distress.",
+        "THD": "Thought/perceptual disturbance.",
+        "BXD": "Externalizing/behavioral dyscontrol.",
+        "RCd": "Demoralization.",
+        "RC1": "Somatic complaints.",
+        "RC2": "Low positive affect.",
+        "RC3": "Cynicism/mistrust.",
+        "RC4": "Antisocial behavior.",
+        "RC6": "Persecutory ideas.",
+        "RC7": "Anxious misery.",
+        "RC8": "Unusual perceptions.",
+        "RC9": "Hypomanic activation."
+      },
+      "scoring": {
+        "indices": "Uniform/linear T-scores (50/10) with interpretive cut ranges.",
+        "subtests": "All substantive and validity scales T-scored."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "PAI": {
+      "name": "Personality Assessment Inventory",
+      "aliases": [],
+      "publisher": "PAR",
+      "description": "Self-report inventory with clinical, treatment consideration, interpersonal, and validity scales.",
+      "indices": {
+        "Validity": "ICN, INF, NIM, PIM.",
+        "Clinical": "SOM, ANX, ARD, DEP, MAN, PAR, SCZ, BOR, ANT; ALC, DRG.",
+        "Treatment": "AGG, SUI, STR, NON, RXR.",
+        "Interpersonal": "DOM, WRM."
+      },
+      "subtests": {
+        "ICN": "Inconsistency in responses.",
+        "INF": "Infrequency/unusual endorsements.",
+        "NIM": "Negative impression.",
+        "PIM": "Positive impression/defensive.",
+        "SOM": "Somatic complaints.",
+        "ANX": "Anxiety symptoms.",
+        "ARD": "Specific anxiety syndromes.",
+        "DEP": "Depressive symptoms.",
+        "MAN": "Manic activation.",
+        "PAR": "Suspiciousness.",
+        "SCZ": "Thought disorder/social detachment.",
+        "BOR": "Affective/identity instability.",
+        "ANT": "Antisocial traits.",
+        "ALC": "Alcohol problems.",
+        "DRG": "Drug problems.",
+        "AGG": "Aggressive tendencies.",
+        "SUI": "Suicidal ideation.",
+        "NON": "Perceived nonsupport.",
+        "STR": "Stress level.",
+        "RXR": "Treatment rejection.",
+        "DOM": "Dominance/assertion.",
+        "WRM": "Warmth/empathy."
+      },
+      "scoring": {
+        "indices": "T-scores (50/10).",
+        "subtests": "All scales T-scored; raw → T by sex/age."
+      },
+      "scoreTypes": [
+        "tscore",
+        "raw"
+      ]
+    },
+    "MMPI-A": {
+      "name": "Minnesota Multiphasic Personality Inventory-Adolescent",
+      "aliases": [
+        "MMPIA",
+        "MMPI-A"
+      ],
+      "publisher": "University of Minnesota Press / Pearson distribution",
+      "description": "Adolescent personality/psychopathology inventory with validity and clinical scales.",
+      "indices": {
+        "Validity": "L, K, F, F1, F2, VRIN, TRIN – under/overreporting and inconsistency.",
+        "Clinical": "Hs, D, Hy, Pd, Mf, Pa, Pt, Sc, Ma, Si – standard clinical scales.",
+        "Content": "Adolescent-specific content scales addressing school, family, peer issues."
+      },
+      "subtests": {
+        "L": "Lie/virtue claiming.",
+        "K": "Defensiveness/self-control.",
+        "F": "Infrequent responses.",
+        "F1": "Infrequent responses (first half).",
+        "F2": "Infrequent responses (second half).",
+        "VRIN": "Variable/inconsistent responding.",
+        "TRIN": "True/false response bias.",
+        "Hs": "Hypochondriasis.",
+        "D": "Depression.",
+        "Hy": "Hysteria.",
+        "Pd": "Psychopathic deviate.",
+        "Mf": "Masculinity-femininity.",
+        "Pa": "Paranoia.",
+        "Pt": "Psychasthenia.",
+        "Sc": "Schizophrenia.",
+        "Ma": "Hypomania.",
+        "Si": "Social introversion."
+      },
+      "scoring": {
+        "indices": "Uniform T-scores (50/10) with interpretive cut ranges.",
+        "subtests": "All scales T-scored (50/10)."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "PAI-A": {
+      "name": "Personality Assessment Inventory–Adolescent",
+      "aliases": [
+        "PAIA",
+        "PAI-A"
+      ],
+      "publisher": "PAR, Inc.",
+      "description": "Objective inventory for ages 12–18 assessing personality, clinical syndromes, and treatment considerations; adolescent adaptation of the adult PAI.",
+      "indices": {
+        "Validity": "ICN, INF, NIM, PIM – response consistency and impression management.",
+        "Clinical": "SOM, ANX, ARD, DEP, MAN, PAR, SCZ, BOR, ANT, ALC, DRG – core clinical and personality domains.",
+        "Treatment": "AGG, SUI, STR, NON, RXR – treatment process and risk indicators.",
+        "Interpersonal": "DOM, WRM – interpersonal style dimensions."
+      },
+      "subtests": {
+        "ICN": "Inconsistency – random or contradictory responding.",
+        "INF": "Infrequency – endorsement of unusual responses.",
+        "NIM": "Negative Impression Management – exaggeration of distress or problems.",
+        "PIM": "Positive Impression Management – defensive minimization of problems.",
+        "SOM": "Somatic Complaints.",
+        "ANX": "Anxiety.",
+        "ARD": "Anxiety-Related Disorders (phobic, obsessive, traumatic).",
+        "DEP": "Depression.",
+        "MAN": "Mania.",
+        "PAR": "Paranoia.",
+        "SCZ": "Schizophrenia – thought disturbance and detachment.",
+        "BOR": "Borderline Features – affective instability, identity problems, self-harm.",
+        "ANT": "Antisocial Features – egocentricity, stimulus seeking, poor empathy.",
+        "ALC": "Alcohol Problems.",
+        "DRG": "Drug Problems.",
+        "AGG": "Aggression potential.",
+        "SUI": "Suicidal ideation.",
+        "STR": "Perceived stress level.",
+        "NON": "Nonsupport – perceived lack of social support.",
+        "RXR": "Treatment Rejection – resistance to psychological help.",
+        "DOM": "Dominance – assertiveness and control in relationships.",
+        "WRM": "Warmth – empathy and positive interpersonal engagement."
+      },
+      "scoring": {
+        "indices": "Uniform T-scores (50/10) with caution for invalid profiles.",
+        "subtests": "All scales T-scored (50/10); interpret by profile elevation and pattern."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "MCMI-IV": {
+      "name": "Millon Clinical Multiaxial Inventory-IV",
+      "aliases": [],
+      "publisher": "Pearson",
+      "description": "Adult personality disorder and clinical syndrome scales with validity indicators.",
+      "indices": {
+        "Personality Patterns": "Scholarly PD spectrum scales.",
+        "Clinical Syndromes": "Current symptom clusters.",
+        "Severe Syndromes": "Higher-severity symptom clusters."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Base Rate (BR) scores 0–115 with interpretive cutoffs (≥75, ≥85).",
+        "subtests": "BR-based; custom to MCMI."
+      },
+      "scoreTypes": [
+        "custom"
+      ]
+    },
+    "NEO-PI-3": {
+      "name": "NEO Personality Inventory-3",
+      "aliases": [
+        "NEO-FFI-3"
+      ],
+      "publisher": "PAR",
+      "description": "Five-factor personality model (N, E, O, A, C).",
+      "indices": {
+        "Domains": "Neuroticism, Extraversion, Openness, Agreeableness, Conscientiousness (six facets each)."
+      },
+      "subtests": {
+        "N1–N6": "Anxiety, Angry Hostility, Depression, Self-Consciousness, Impulsiveness, Vulnerability.",
+        "E1–E6": "Warmth, Gregariousness, Assertiveness, Activity, Excitement-Seeking, Positive Emotions.",
+        "O1–O6": "Fantasy, Aesthetics, Feelings, Actions, Ideas, Values.",
+        "A1–A6": "Trust, Straightforwardness, Altruism, Compliance, Modesty, Tender-Mindedness.",
+        "C1–C6": "Competence, Order, Dutifulness, Achievement, Self-Discipline, Deliberation."
+      },
+      "scoring": {
+        "indices": "T-scores (50/10) by sex/age.",
+        "subtests": "Facet T-scores."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "16PF-5": {
+      "name": "Sixteen Personality Factor Questionnaire, Fifth Edition",
+      "aliases": [
+        "16PF"
+      ],
+      "publisher": "IPAT",
+      "description": "Trait-based personality assessment across 16 primary and 5 global factors.",
+      "indices": {
+        "Global Factors": "Extraversion, Anxiety, Tough-Mindedness, Independence, Self-Control."
+      },
+      "subtests": {
+        "A–Q4": "Sixteen primary factors (e.g., Warmth A, Reasoning B, Emotional Stability C, Dominance E ... Tension Q4)."
+      },
+      "scoring": {
+        "indices": "Sten 1–10; percentiles.",
+        "subtests": "Sten scores."
+      },
+      "scoreTypes": [
+        "percentile"
+      ]
+    },
+    "SCL-90-R": {
+      "name": "Symptom Checklist-90-Revised / BSI-18",
+      "aliases": [
+        "BSI-18"
+      ],
+      "publisher": "Pearson",
+      "description": "Self-report symptom inventory yielding global distress and nine symptom dimensions.",
+      "indices": {
+        "GSI": "Global Severity Index – overall burden.",
+        "PST": "Positive Symptom Total.",
+        "PSDI": "Positive Symptom Distress Index."
+      },
+      "subtests": {
+        "Somatization": "Physical complaints.",
+        "Obsessive-Compulsive": "Intrusive thoughts/rituals.",
+        "Interpersonal Sensitivity": "Discomfort/self-doubt with others.",
+        "Depression": "Low mood/anhedonia.",
+        "Anxiety": "Worry/physiological tension.",
+        "Hostility": "Irritability/anger.",
+        "Phobic Anxiety": "Situational fears.",
+        "Paranoid Ideation": "Suspiciousness.",
+        "Psychoticism": "Unusual thoughts/withdrawal."
+      },
+      "scoring": {
+        "indices": "T-scores (50/10).",
+        "subtests": "Dimension T-scores."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    }
+  },
+  "projective_performance": {
+    "Rorschach (R-PAS)": {
+      "name": "Rorschach Performance Assessment System",
+      "aliases": [
+        "Rorschach"
+      ],
+      "publisher": "R-PAS.org",
+      "description": "Performance-based assessment of perception, thought, and affect regulation.",
+      "indices": {
+        "Core Composites": "Perception, Thinking, Engagement, Stress Tolerance (per R-PAS)."
+      },
+      "subtests": {
+        "Variables": "Code-derived frequency/ratio variables (e.g., F%, M, WSumC, EA)."
+      },
+      "scoring": {
+        "indices": "Standardized R-PAS composite norms (T-like).",
+        "subtests": "Code frequencies/ratios; refer to tables (custom)."
+      },
+      "scoreTypes": [
+        "custom"
+      ]
+    },
+    "TAT": {
+      "name": "Thematic Apperception Test",
+      "aliases": [],
+      "publisher": "Various",
+      "description": "Story-based projective technique to explore themes, needs, interpersonal perceptions.",
+      "indices": {},
+      "subtests": {
+        "Story Themes": "Needs/press/conflicts across cards (system-specific)."
+      },
+      "scoring": {
+        "indices": "Qualitative/system-specific (custom).",
+        "subtests": "Narrative coding per chosen system."
+      },
+      "scoreTypes": [
+        "custom"
+      ]
+    }
+  },
+  "neuropsych_functional": {
+    "BRIEF-2": {
+      "name": "Behavior Rating Inventory of Executive Function, Second Edition",
+      "aliases": [
+        "BRIEF2",
+        "BRIEF-A (adult)"
+      ],
+      "publisher": "PAR",
+      "description": "Rating inventory of everyday executive functions.",
+      "indices": {
+        "BRI": "Behavioral Regulation.",
+        "ERI": "Emotional Regulation.",
+        "CRI": "Cognitive Regulation.",
+        "GEC": "Global Executive Composite."
+      },
+      "subtests": {
+        "Inhibit": "Control impulses.",
+        "Self-Monitor": "Monitor own effect.",
+        "Shift": "Move between tasks.",
+        "Emotional Control": "Modulate emotions.",
+        "Initiate": "Begin tasks/ideas.",
+        "Working Memory": "Hold info for tasks.",
+        "Plan/Organize": "Manage tasks/time.",
+        "Task-Monitor": "Check work; keep on track.",
+        "Organization of Materials": "Orderliness of work/play spaces."
+      },
+      "scoring": {
+        "indices": "T-scores (M=50, SD=10) with clinical cut ranges; GEC optional.",
+        "subtests": "T-scores (M=50, SD=10)."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "BNT": {
+      "name": "Boston Naming Test",
+      "aliases": [
+        "Boston Naming Test"
+      ],
+      "publisher": "Lippincott/Various",
+      "description": "Confrontation naming; lexical retrieval and anomia screening.",
+      "indices": {},
+      "subtests": {
+        "Total Correct": "Number of correctly named items (with or without cues)."
+      },
+      "scoring": {
+        "indices": "Raw total → T/percentiles by age/education.",
+        "subtests": "Raw correct; cue types noted."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "COWAT/FAS": {
+      "name": "Controlled Oral Word Association Test (FAS)",
+      "aliases": [
+        "COWAT",
+        "FAS"
+      ],
+      "publisher": "Various",
+      "description": "Phonemic verbal fluency; executive retrieval efficiency.",
+      "indices": {},
+      "subtests": {
+        "Phonemic Fluency": "Generate words starting with specific letters in 60s.",
+        "Semantic Fluency (variant)": "Category words in 60s."
+      },
+      "scoring": {
+        "indices": "Normed T/z by age/education/language.",
+        "subtests": "Raw word counts, repetitions/intrusions/errors tallied."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "JLO": {
+      "name": "Judgment of Line Orientation",
+      "aliases": [],
+      "publisher": "PAR",
+      "description": "Visuospatial perception of angular relationships.",
+      "indices": {},
+      "subtests": {
+        "Total Correct": "Number of lines correctly matched to reference angles."
+      },
+      "scoring": {
+        "indices": "T/z/percentiles by age/sex.",
+        "subtests": "Raw correct → norms."
+      },
+      "scoreTypes": [
+        "percentile",
+        "raw"
+      ]
+    },
+    "ABAS-3": {
+      "name": "Adaptive Behavior Assessment System, Third Edition",
+      "aliases": [],
+      "publisher": "Pearson",
+      "description": "Adaptive functioning across conceptual, social, and practical domains (norm-referenced).",
+      "indices": {
+        "GAC": "General Adaptive Composite (overall).",
+        "Conceptual": "Communication, functional academics, self-direction.",
+        "Social": "Leisure, social skills.",
+        "Practical": "Community use, home living, health/safety, self-care; motor (younger)."
+      },
+      "subtests": {
+        "Communication": "Understanding and expression.",
+        "Functional Academics": "Everyday academic skills.",
+        "Self-Direction": "Independence and responsibility.",
+        "Leisure": "Play and recreation.",
+        "Social": "Prosocial behaviors and interactions.",
+        "Community Use": "Use of community resources.",
+        "Home Living": "Tasks in the home setting.",
+        "Health and Safety": "Awareness of safety and health routines.",
+        "Self-Care": "Personal hygiene and dressing.",
+        "Motor": "Gross and fine motor skills (young children)."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15) for domains and GAC.",
+        "subtests": "Scaled/v-scale scores (M≈10 or 15, SD≈3) per manual; percentiles."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile"
+      ]
+    },
+    "Vineland-3": {
+      "name": "Vineland Adaptive Behavior Scales, Third Edition",
+      "aliases": [],
+      "publisher": "Pearson",
+      "description": "Interview/rating adaptive behavior across Communication, Daily Living, Socialization, Motor (younger).",
+      "indices": {
+        "ABC": "Adaptive Behavior Composite (overall).",
+        "Communication": "Receptive/Expressive/Written.",
+        "Daily Living Skills": "Personal/Domestic/Community.",
+        "Socialization": "Interpersonal/Play-Leisure/Coping.",
+        "Motor Skills": "Gross/Fine (young children)."
+      },
+      "subtests": {
+        "Receptive": "Understanding language.",
+        "Expressive": "Using language.",
+        "Written": "Reading/writing skills.",
+        "Personal": "Self-care routines.",
+        "Domestic": "Household tasks.",
+        "Community": "Use of resources in community.",
+        "Interpersonal Relationships": "Quality of interactions.",
+        "Play and Leisure": "Age-appropriate play/recreation.",
+        "Coping Skills": "Regulation/adaptation.",
+        "Gross Motor": "Large muscle activities.",
+        "Fine Motor": "Small muscle dexterity."
+      },
+      "scoring": {
+        "indices": "Standard scores (100/15) for ABC/domains.",
+        "subtests": "v-scale scores (M=15, SD=3); percentile ranks."
+      },
+      "scoreTypes": [
+        "standard",
+        "percentile"
+      ]
+    },
+    "FAVRES": {
+      "name": "Functional Assessment of Verbal Reasoning and Executive Strategies",
+      "aliases": [],
+      "publisher": "CCD Publishing",
+      "description": "Ecologically valid tasks assessing executive communication and reasoning.",
+      "indices": {},
+      "subtests": {
+        "Task 1-4": "Real-world reasoning tasks (e.g., scheduling, decision-making, note-taking)."
+      },
+      "scoring": {
+        "indices": "Cutoffs/percentiles by age/education as provided.",
+        "subtests": "Accuracy, rationale, time, and profile ratings (manual-specific)."
+      },
+      "scoreTypes": [
+        "percentile"
+      ]
+    }
+  },
+  "specialized": {
+    "ADOS-2": {
+      "name": "Autism Diagnostic Observation Schedule, Second Edition",
+      "aliases": [
+        "ADOS2"
+      ],
+      "publisher": "WPS",
+      "description": "Standardized interaction tasks across modules to assess social communication and restricted/repetitive behaviors.",
+      "indices": {
+        "CSS": "Calibrated Severity Scores for Social Affect and RRB; overall severity."
+      },
+      "subtests": {
+        "Module Tasks": "Module-specific presses eliciting social communication/behaviors."
+      },
+      "scoring": {
+        "indices": "Algorithm totals and Calibrated Severity Scores (1–10).",
+        "subtests": "Item codes → algorithm domains; custom/algorithmic."
+      },
+      "scoreTypes": [
+        "custom"
+      ]
+    },
+    "ADI-R": {
+      "name": "Autism Diagnostic Interview–Revised",
+      "aliases": [
+        "ADIR"
+      ],
+      "publisher": "WPS",
+      "description": "Semistructured caregiver interview assessing developmental history of autism-related behaviors.",
+      "indices": {
+        "Social": "Reciprocal social interaction.",
+        "Communication": "Language/communication.",
+        "RRB": "Restricted and repetitive behaviors."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Algorithm domain totals with cutoffs for classification.",
+        "subtests": "Item codes summed by domain; custom."
+      },
+      "scoreTypes": [
+        "custom"
+      ]
+    },
+    "ACE-III": {
+      "name": "Addenbrooke's Cognitive Examination-III",
+      "aliases": [
+        "ACE3"
+      ],
+      "publisher": "U. of Cambridge/Addenbrooke's",
+      "description": "Cognitive screen covering attention, memory, fluency, language, visuospatial abilities.",
+      "indices": {
+        "Total": "Overall score out of 100.",
+        "Subdomain": "Attention, Memory, Fluency, Language, Visuospatial."
+      },
+      "subtests": {},
+      "scoring": {
+        "indices": "Raw totals (0–100) with domain subscores and cut ranges.",
+        "subtests": "Item-level raw points."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "Clock Drawing": {
+      "name": "Clock Drawing Test (CDT/CLOX)",
+      "aliases": [
+        "CDT",
+        "CLOX"
+      ],
+      "publisher": "Various",
+      "description": "Screen for executive/visuospatial dysfunction using clock construction.",
+      "indices": {},
+      "subtests": {
+        "Command": "Draw a clock (set time).",
+        "Copy": "Copy a pre-drawn clock."
+      },
+      "scoring": {
+        "indices": "System-dependent (e.g., 0–5, 0–10, or CLOX 1/2); cutoffs provided per system.",
+        "subtests": "Raw rubric points; qualitative errors noted."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "GDS": {
+      "name": "Geriatric Depression Scale",
+      "aliases": [
+        "Cornell Scale (dementia)"
+      ],
+      "publisher": "Various",
+      "description": "Depression screening in older adults; yes/no (GDS) or informant-based (Cornell).",
+      "indices": {},
+      "subtests": {},
+      "scoring": {
+        "indices": "GDS raw total (0–30 short forms vary) with cutoffs; Cornell has separate scoring rubric.",
+        "subtests": "Item-level yes/no; custom bands."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    }
+  },
+  "pvt_svt": {
+    "TOMM": {
+      "name": "Test of Memory Malingering",
+      "aliases": [],
+      "publisher": "PAR",
+      "description": "Forced-choice visual recognition PVT (Trial 1, Trial 2, Retention) for effort/validity.",
+      "indices": {
+        "Trials": "Trial 1, Trial 2, Retention – recognition performance thresholds."
+      },
+      "subtests": {
+        "Trial 1": "Initial learning/recognition.",
+        "Trial 2": "Retention/learning benefit trial.",
+        "Retention": "Delayed recognition stability."
+      },
+      "scoring": {
+        "indices": "Criterion-based (% correct) with established cut-scores; also response consistency.",
+        "subtests": "% correct per trial; interpret vs. cutoffs."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "WMT": {
+      "name": "Word Memory Test",
+      "aliases": [],
+      "publisher": "Green's Publishing",
+      "description": "Computerized effort test with multiple subtests assessing response consistency and recognition.",
+      "indices": {
+        "Effort/Consistency": "Immediate/Delayed recognition, consistency checks."
+      },
+      "subtests": {
+        "Immediate Recognition": "Forced-choice recognition immediately after learning.",
+        "Delayed Recognition": "Recognition after delay.",
+        "Consistency": "Compare responses across trials/paired lists.",
+        "Learning": "Acquisition of word pairs."
+      },
+      "scoring": {
+        "indices": "Criterion cutoffs and embedded consistency flags.",
+        "subtests": "% correct and discrepancy metrics vs. norms/cutoffs."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "MSVT": {
+      "name": "Medical Symptom Validity Test (and NV-MSVT)",
+      "aliases": [
+        "NV-MSVT"
+      ],
+      "publisher": "Green's Publishing",
+      "description": "Verbal (MSVT) and nonverbal (NV-MSVT) memory PVTs with forced-choice recognition.",
+      "indices": {
+        "IR/DR": "Immediate/Delayed Recognition indices with cut-scores."
+      },
+      "subtests": {
+        "Immediate Recognition": "Initial recognition accuracy.",
+        "Delayed Recognition": "Recognition after delay.",
+        "Consistency": "Within-test agreement across conditions."
+      },
+      "scoring": {
+        "indices": "Percent correct vs. criterion; embedded consistency rules.",
+        "subtests": "% correct per condition; pass/fail thresholds."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "VSVT": {
+      "name": "Victoria Symptom Validity Test",
+      "aliases": [],
+      "publisher": "PsychCorp/Various",
+      "description": "Forced-choice visual recognition PVT sensitive to suboptimal effort.",
+      "indices": {},
+      "subtests": {
+        "Easy/Hard Items": "Two difficulty levels to detect noncredible performance."
+      },
+      "scoring": {
+        "indices": "Percent correct and response times vs. cutoffs.",
+        "subtests": "% correct by difficulty level."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "CARB-2": {
+      "name": "Computerized Assessment of Response Bias-2",
+      "aliases": [
+        "CARB2"
+      ],
+      "publisher": "Green's Publishing",
+      "description": "Computerized PVT assessing response bias and effort with multiple indices.",
+      "indices": {},
+      "subtests": {
+        "Forced-Choice Recognition": "Simple recognition trials.",
+        "Delayed Recognition": "Recognition after delay.",
+        "Consistency/Response Bias": "Internal checks of responding pattern."
+      },
+      "scoring": {
+        "indices": "Cut-score based decision rules (pass/fail/indeterminate).",
+        "subtests": "% correct and pattern metrics vs. norms."
+      },
+      "scoreTypes": [
+        "tscore"
+      ]
+    },
+    "b Test": {
+      "name": "b Test",
+      "aliases": [
+        "b-test"
+      ],
+      "publisher": "PAR/Various",
+      "description": "Visual scanning/letter cancellation PVT sensitive to noncredible performance.",
+      "indices": {},
+      "subtests": {
+        "Omissions": "Targets missed.",
+        "Commissions": "Incorrect marks.",
+        "Time": "Completion time."
+      },
+      "scoring": {
+        "indices": "Cutoffs derived from raw counts and time; decision rules per manual.",
+        "subtests": "Raw counts/times → pass/fail guidance."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "FIT": {
+      "name": "Forced-Choice Identification Test",
+      "aliases": [],
+      "publisher": "PAR/Various",
+      "description": "Forced-choice identification PVT; assesses effort with simple stimuli choices.",
+      "indices": {},
+      "subtests": {
+        "Immediate Recognition": "Recognition of target among foils.",
+        "Delayed Recognition": "Recognition after brief delay."
+      },
+      "scoring": {
+        "indices": "% correct vs. criterion; binomial expectations considered.",
+        "subtests": "% correct per condition."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "RDS": {
+      "name": "Reliable Digit Span (from WAIS/WISC)",
+      "aliases": [
+        "Digit Span Effort"
+      ],
+      "publisher": "Derived",
+      "description": "Embedded performance validity indicator derived from Digit Span performance.",
+      "indices": {},
+      "subtests": {
+        "RDS": "Sum of max achieved on DS Forward + DS Backward (specific rules)."
+      },
+      "scoring": {
+        "indices": "Cut-scores vary by test/version/age; criterion-based.",
+        "subtests": "Raw RDS compared to threshold (pass/fail)."
+      },
+      "scoreTypes": [
+        "tscore",
+        "raw"
+      ]
+    },
+    "RBANS Effort Index": {
+      "name": "RBANS Effort Index",
+      "aliases": [],
+      "publisher": "PAR",
+      "description": "Embedded validity indicator within RBANS based on selected subtest patterns.",
+      "indices": {},
+      "subtests": {
+        "Effort Index": "Derived from List Recognition and Digit Span performance patterns."
+      },
+      "scoring": {
+        "indices": "Cutoff-based interpretation; higher values suggest suboptimal effort.",
+        "subtests": "Derived raw → index score compared to cutoff."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "SIRS-2": {
+      "name": "Structured Interview of Reported Symptoms-2",
+      "aliases": [
+        "SVT"
+      ],
+      "publisher": "PAR",
+      "description": "Interview-based symptom validity test assessing feigning/exaggeration of psychiatric symptoms.",
+      "indices": {},
+      "subtests": {
+        "Primary Scales": "Rare symptoms, symptom combinations, improbable/absurd symptoms, etc."
+      },
+      "scoring": {
+        "indices": "Categorical decision rules (e.g., probable feigning) from scale profile.",
+        "subtests": "Scale raw totals → interpretive classifications."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    },
+    "M-FAST": {
+      "name": "Miller Forensic Assessment of Symptoms Test",
+      "aliases": [
+        "SVT"
+      ],
+      "publisher": "PAR",
+      "description": "Brief screener for malingered psychiatric illness; symptom validity indicators.",
+      "indices": {},
+      "subtests": {
+        "Reported vs. Observed": "Endorsement patterns vs. observed behavior.",
+        "Unusual Hallucinations/Delusions": "Atypical symptom content.",
+        "Extreme Symptomatology": "Endorsing extreme items."
+      },
+      "scoring": {
+        "indices": "Cutoffs on total and scale scores per manual (screening).",
+        "subtests": "Raw totals → screen positive/negative guidance."
+      },
+      "scoreTypes": [
+        "raw"
+      ]
+    }
+  },
+  "behavioral_emotional": {
+    "Conners-4": {
+      "name": "Conners Rating Scales, Fourth Edition",
+      "aliases": [
+        "Conners4",
+        "Conners Rating Scales-4",
+        "CRS-4"
+      ],
+      "publisher": "MHS (Multi-Health Systems)",
+      "description": "Comprehensive rating scales (Parent, Teacher, Self) for ADHD and related behaviors in children/adolescents ages 6-18.",
+      "indices": {
+        "Inattention": "ADHD inattentive symptoms.",
+        "Hyperactivity/Impulsivity": "ADHD hyperactive/impulsive symptoms.",
+        "Executive Functioning": "Executive function deficits.",
+        "Defiance/Aggression": "Oppositional and aggressive behaviors.",
+        "Peer Relations": "Social functioning with peers."
+      },
+      "subtests": {
+        "Inattention": "Difficulty sustaining attention, distractibility.",
+        "Hyperactivity": "Excessive motor activity, restlessness.",
+        "Impulsivity": "Acting without thinking, interrupting.",
+        "Executive Functioning": "Planning, organization, working memory problems.",
+        "Defiance": "Oppositional behaviors, rule-breaking.",
+        "Aggression": "Physical/verbal aggression.",
+        "Peer Relations": "Social skills, peer acceptance."
+      },
+      "scoring": {
+        "indices": "T-scores (M=50, SD=10) and percentiles; clinical cutoffs available.",
+        "subtests": "T-scores (M=50, SD=10); raw scores converted to T-scores by age/sex."
+      },
+      "scoreTypes": [
+        "tscore",
+        "percentile",
+        "raw"
+      ]
+    },
+    "SRS-2": {
+      "name": "Social Responsiveness Scale, Second Edition",
+      "aliases": [
+        "SRS2",
+        "SRS"
+      ],
+      "publisher": "WPS (Western Psychological Services)",
+      "description": "Rating scale assessing social communication and autism spectrum symptoms across ages 2.5-18+ (Parent/Teacher/Self forms).",
+      "indices": {
+        "Total": "Overall social responsiveness and autism spectrum symptoms.",
+        "Social Communication and Interaction": "Social communication deficits.",
+        "Restricted Interests and Repetitive Behavior": "RRB symptoms."
+      },
+      "subtests": {
+        "Social Awareness": "Recognition of social cues.",
+        "Social Cognition": "Understanding social situations.",
+        "Social Communication": "Verbal/nonverbal social communication.",
+        "Social Motivation": "Interest in social interaction.",
+        "Restricted Interests and Repetitive Behavior": "RRB symptoms."
+      },
+      "scoring": {
+        "indices": "T-scores (M=50, SD=10) and percentiles; higher scores indicate more symptoms.",
+        "subtests": "T-scores (M=50, SD=10); raw scores converted to T-scores."
+      },
+      "scoreTypes": [
+        "tscore",
+        "percentile",
+        "raw"
+      ]
+    },
+    "SSIS-SEL": {
+      "name": "Social Skills Improvement System - Social Emotional Learning Edition",
+      "aliases": [
+        "SSIS SEL",
+        "SSIS-Social Emotional Learning"
+      ],
+      "publisher": "Pearson",
+      "description": "Comprehensive rating system assessing social skills, problem behaviors, and academic competence; SEL edition focuses on social-emotional learning competencies.",
+      "indices": {
+        "Social Skills": "Prosocial behaviors and social competence.",
+        "Problem Behaviors": "Internalizing and externalizing behaviors.",
+        "Academic Competence": "Academic performance and engagement."
+      },
+      "subtests": {
+        "Communication": "Expressing needs, listening.",
+        "Cooperation": "Following rules, helping others.",
+        "Assertion": "Initiating interactions, standing up for self.",
+        "Responsibility": "Following through, being accountable.",
+        "Empathy": "Understanding others' feelings.",
+        "Engagement": "Participating in activities.",
+        "Self-Control": "Regulating emotions and behaviors.",
+        "Externalizing": "Aggression, hyperactivity, conduct problems.",
+        "Internalizing": "Anxiety, depression, withdrawal.",
+        "Bullying": "Bullying behaviors.",
+        "Hyperactivity/Inattention": "ADHD-like symptoms.",
+        "Academic Competence": "Reading, math, motivation."
+      },
+      "scoring": {
+        "indices": "Standard scores (M=100, SD=15) and T-scores (M=50, SD=10); percentiles.",
+        "subtests": "Standard scores (M=100, SD=15) or T-scores (M=50, SD=10) depending on scale."
+      },
+      "scoreTypes": [
+        "tscore",
+        "standard",
+        "percentile"
+      ]
+    }
+  }
+}

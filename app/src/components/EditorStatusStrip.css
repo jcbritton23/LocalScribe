@@ -1,0 +1,277 @@
+/* Editor Status Strip */
+.editor-status-strip {
+  background: var(--color-bg);
+  border: var(--border-input) solid rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-input);
+  padding: var(--space-sm) var(--space-md);
+  margin: var(--space-sm) 0;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.status-strip-content {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 24px;
+}
+
+/* Phase indicator */
+.status-phase {
+  display: flex;
+  align-items: center;
+}
+
+.phase-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.phase-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.phase-dot.phase-idle {
+  background: var(--color-text-muted);
+}
+
+.phase-dot.phase-queued {
+  background: var(--color-accent);
+  animation: pulse 2s infinite;
+}
+
+.phase-dot.phase-retrieving {
+  background: var(--color-accent);
+  animation: pulse 2s infinite;
+}
+
+.phase-dot.phase-assembling {
+  background: var(--color-accent);
+  animation: pulse 2s infinite;
+}
+
+.phase-dot.phase-writing {
+  background: var(--color-accent);
+  animation: pulse 2s infinite;
+}
+
+.phase-dot.phase-validating {
+  background: var(--color-warning, #f59e0b);
+  animation: pulse 2s infinite;
+}
+
+.phase-dot.phase-done {
+  background: var(--color-success, #10b981);
+}
+
+.phase-dot.phase-error {
+  background: var(--color-error, #ef4444);
+}
+
+.phase-text {
+  font-weight: 500;
+  color: var(--color-text);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Progress bar */
+.status-progress {
+  flex: 1;
+  min-width: 100px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--color-border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* Time display */
+.status-time {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.time-elapsed {
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-family: var(--font-mono, monospace);
+}
+
+/* Error message */
+.error-message {
+  display: flex;
+  align-items: center;
+}
+
+.error-text {
+  color: var(--color-error, #ef4444);
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(239, 68, 68, 0.1);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Validation badge */
+.validation-badge {
+  display: flex;
+  align-items: center;
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-green {
+  background-color: var(--color-ok);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-ok);
+}
+
+.badge-yellow {
+  background-color: var(--color-warning, #f59e0b);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-warning, #f59e0b);
+}
+
+.badge-red {
+  background-color: var(--color-error, #ef4444);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-error, #ef4444);
+}
+
+.badge-text {
+  font-size: 10px;
+}
+
+/* Pulse animation for active phases */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(111, 207, 151, 0.4);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(111, 207, 151, 0.1);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(111, 207, 151, 0.4);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .editor-status-strip {
+    padding: var(--space-xs) var(--space-sm);
+    margin: var(--space-xs) 0;
+  }
+
+  .status-strip-content {
+    gap: var(--space-sm);
+  }
+
+  .phase-text {
+    font-size: 11px;
+  }
+
+  .time-elapsed {
+    font-size: 10px;
+  }
+}
+
+/* Theme-specific adjustments */
+[data-theme="forest-light"] .editor-status-strip,
+[data-theme="cool-gray-light"] .editor-status-strip,
+[data-theme-mode="dark"] .editor-status-strip {
+  background: var(--color-card);
+  border-color: var(--color-border);
+}
+
+/* Compact mode for smaller spaces */
+.editor-status-strip.compact {
+  padding: 4px var(--space-sm);
+  margin: 4px 0;
+  font-size: 11px;
+  border: none;
+  background: transparent;
+}
+
+.editor-status-strip.compact .status-strip-content {
+  gap: var(--space-sm);
+  min-height: 18px;
+}
+
+.editor-status-strip.compact .phase-text {
+  font-size: 10px;
+}
+
+.editor-status-strip.compact .time-elapsed {
+  font-size: 9px;
+}
+
+.editor-status-strip.compact .phase-dot {
+  width: 6px;
+  height: 6px;
+}
+
+.editor-status-strip.compact .progress-bar {
+  height: 3px;
+}
+
+.editor-status-strip.compact .badge {
+  padding: 1px 6px;
+  font-size: 9px;
+}
+
+/* Model status indicator */
+.model-status-indicator {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.model-status-text {
+  color: var(--color-warning);
+  font-size: 12px;
+}
+
+.model-settings-link {
+  background: none;
+  border: none;
+  color: var(--color-accent);
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+}
+
+.model-settings-link:hover {
+  text-decoration: underline;
+}

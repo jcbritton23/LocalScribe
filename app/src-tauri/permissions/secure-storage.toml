@@ -1,0 +1,8 @@
+[[permission]]
+identifier = "allow-secure-storage"
+description = "Allows secure storage commands for keychain/credential manager reads and writes."
+commands.allow = [
+    "store_secure_data",
+    "get_secure_data",
+    "remove_secure_data"
+]

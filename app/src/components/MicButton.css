@@ -1,0 +1,4 @@
+/* MicButton Component Styles */
+.mic-level-fill {
+  width: var(--mic-level-width, 0%);
+}

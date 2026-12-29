@@ -1,0 +1,24 @@
+{
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; connect-src 'self' http://ipc.localhost https://ipc.localhost http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:*; img-src 'self' data: blob: http://127.0.0.1:*; media-src 'self' data: blob: http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'",
+      "dangerousDisableAssetCspModification": true
+    }
+  },
+  "bundle": {
+    "resources": [
+      "../llama/win-x64-vulkan/*",
+      "../bin/ffmpeg/win-x64/*",
+      "../bin/whispercpp/win-x64/*",
+      "../qpdf/win-x64/*",
+      "../runtime/sidecars/win-x64/attachments/**/*",
+      "../../packages/attachments/server/start.py",
+      "../../packages/attachments/server/main.py",
+      "../../packages/attachments/server/routes/**/*",
+      "../../packages/attachments/server/services/**/*",
+      "../../packages/attachments/server/settings/**/*",
+      "../../packages/attachments/server/requirements.txt",
+      "../../packages/attachments/server/requirements-rag.txt"
+    ]
+  }
+}

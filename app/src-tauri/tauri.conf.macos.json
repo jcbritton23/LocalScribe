@@ -1,0 +1,33 @@
+{
+  "bundle": {
+    "resources": [
+      "../llama/mac-universal/*",
+      "../llama/mac-arm64-metal/*",
+      "../llama/mac-x64-metal/*",
+      "../bin/ffmpeg/mac-universal/*",
+      "../bin/ffmpeg/mac-arm64/*",
+      "../bin/ffmpeg/mac-x64/*",
+      "../bin/tesseract/mac-universal/**/*",
+      "../bin/whispercpp/mac-universal/*",
+      "../bin/whispercpp/mac-arm64/*",
+      "../bin/whispercpp/mac-x64/*",
+      "../qpdf/mac-universal/**/*",
+      "../qpdf/mac-arm64/**/*",
+      "../qpdf/mac-x64/**/*",
+      "../runtime/sidecars/mac-universal/attachments/",
+      "../runtime/sidecars/mac-arm64/attachments/",
+      "../runtime/sidecars/mac-x64/attachments/",
+      "../../packages/attachments/server/start.py",
+      "../../packages/attachments/server/main.py",
+      "../../packages/attachments/server/routes/**/*",
+      "../../packages/attachments/server/services/**/*",
+      "../../packages/attachments/server/settings/**/*",
+      "../../packages/attachments/server/requirements.txt",
+      "../../packages/attachments/server/requirements-rag.txt",
+      "../../LICENSE",
+      "../../NOTICE",
+      "../../LICENSES.md",
+      "../../DEPENDENCIES.md"
+    ]
+  }
+}

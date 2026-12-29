@@ -1,0 +1,26 @@
+{
+  "name": "@localscribe/ui",
+  "version": "0.0.1",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./tokens": "./tokens/index.ts",
+    "./icons": "./icons/index.ts",
+    "./components": "./components/index.ts"
+  },
+  "scripts": {
+    "build:tokens": "node -e \"console.log('Token building would go here')\"",
+    "dev": "echo 'UI package development mode'"
+  },
+  "dependencies": {
+    "lucide-react": "^0.542.0"
+  },
+  "devDependencies": {},
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

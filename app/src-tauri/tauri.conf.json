@@ -1,0 +1,70 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "identifier": "com.localscribe.desktop",
+  "productName": "LocalScribe",
+  "version": "1.1.0",
+  "build": {
+    "beforeBuildCommand": "pnpm build",
+    "beforeDevCommand": "",
+    "devUrl": "http://127.0.0.1:5173",
+    "frontendDist": "../dist"
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "macOS": {
+      "entitlements": "macos/entitlements.plist"
+    },
+    "resources": [
+      "../../packages/attachments/server/start.py",
+      "../../packages/attachments/server/main.py",
+      "../../packages/attachments/server/routes/**/*",
+      "../../packages/attachments/server/services/**/*",
+      "../../packages/attachments/server/settings/**/*",
+      "../../packages/attachments/server/requirements.txt",
+      "../../packages/attachments/server/requirements-rag.txt",
+      "../../LICENSE",
+      "../../NOTICE",
+      "../../LICENSES.md",
+      "../../DEPENDENCIES.md"
+    ],
+    "icon": [
+      "icons/icon.ico",
+      "icons/icon.icns",
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png"
+    ]
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "LocalScribe",
+        "width": 1200,
+        "height": 800,
+        "url": "index.html#/",
+        "dragDropEnabled": true,
+        "transparent": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; connect-src 'self' ipc://localhost http://ipc.localhost https://ipc.localhost http://127.0.0.1:* ws://127.0.0.1:* http://localhost:* ws://localhost:* https://localscribe.co https://www.localscribe.co ws://127.0.0.1:5173 ws://localhost:5173; img-src 'self' data: blob: http://127.0.0.1:*; media-src 'self' data: blob: http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; style-src-elem 'self' 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' data:; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'self'",
+      "dangerousDisableAssetCspModification": true
+    }
+  },
+  "plugins": {
+    "fs": {
+      "requireLiteralLeadingDot": false
+    },
+    "clipboard-x": {
+      "allow_read_text": true,
+      "allow_read_html": true,
+      "allow_read_rtf": true,
+      "allow_write_text": true,
+      "allow_write_html": true,
+      "allow_write_rtf": true,
+      "allow_read_image": true,
+      "allow_write_image": true
+    }
+  }
+}

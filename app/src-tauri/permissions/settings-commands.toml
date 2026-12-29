@@ -1,0 +1,25 @@
+[[permission]]
+identifier = "allow-settings-commands"
+description = "Allows settings-related commands for loading, saving, checking files, app-controlled exit, and updater checks."
+commands.allow = [
+    "load_settings",
+    "read_binary_file",
+    "save_settings",
+    "save_user_export_file",
+    "file_exists",
+    "settings_changed",
+    "open_system_microphone_settings",
+    "list_audio_devices",
+    "get_app_data_dir",
+    "get_attachments_sidecar_token",
+    "restart_attachments_sidecar",
+    "force_app_exit",
+    "get_clipboard_risk_flags",
+    "get_uninstall_info",
+    "initiate_uninstall",
+    "check_for_updates",
+    "install_update",
+    "open_store_updates",
+    "get_platform_info",
+    "read_packaged_document"
+]

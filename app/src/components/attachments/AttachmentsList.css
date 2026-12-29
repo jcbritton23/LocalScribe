@@ -1,0 +1,522 @@
+.attachments-list {
+  margin-top: var(--space-md);
+}
+
+.attachments-grid {
+  display: block;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: visible;
+  background: var(--color-card);
+}
+
+.attachments-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.attachment-preview {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+.preview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.preview-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.close-preview-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-preview-btn:hover {
+  background: var(--color-hover);
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.preview-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+}
+
+.tab-btn {
+  padding: var(--space-sm) var(--space-md);
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+}
+
+.tab-btn:hover {
+  color: var(--color-text);
+  background: var(--color-hover);
+}
+
+.tab-btn.active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+  background: var(--color-card);
+}
+
+.preview-content {
+  flex: 1;
+  padding: var(--space-md);
+  overflow-y: auto;
+  min-height: 300px;
+}
+
+/* Attachments grid header for horizontal layout */
+.attachments-grid-header {
+  display: grid;
+  grid-template-columns: 36px 2fr 0.5fr;
+  gap: var(--space-sm);
+  padding: 4px var(--space-md);
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+  font-size: 11px;
+  color: var(--color-text);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Ensure dropdowns are not clipped inside rows */
+.attachments-grid .attachment-row {
+  overflow: visible;
+}
+
+.grid-header-include {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-header-name {
+  display: flex;
+  align-items: center;
+}
+
+.grid-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Attachment rows for horizontal layout */
+.attachment-row {
+  display: grid;
+  grid-template-columns: 36px 2fr 0.5fr;
+  gap: var(--space-sm);
+  padding: 4px var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+  transition: all 0.2s ease;
+  align-items: center;
+  overflow: visible;
+  min-height: 32px;
+}
+
+.attachment-include {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.attachment-include input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm, 4px);
+  background: var(--color-card);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+}
+
+.attachment-include input[type="checkbox"]:hover {
+  border-color: var(--color-accent);
+  background: var(--color-hover);
+}
+
+.attachment-include input[type="checkbox"]:checked {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.attachment-include input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 4px;
+  height: 8px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.attachment-include input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.attachment-row.attachment-excluded {
+  background-color: var(--color-bg);
+}
+
+.attachment-row:hover {
+  background: var(--color-hover);
+}
+
+.attachment-row.selected {
+  background: color-mix(in srgb, var(--color-accent) 10%, var(--color-bg));
+  border-left: 3px solid var(--color-accent);
+}
+
+.attachment-row.attachment-row-flash {
+  animation: attachment-row-flash 1.1s ease-out;
+}
+
+@keyframes attachment-row-flash {
+  0% {
+    background: color-mix(in srgb, var(--color-success, #22c55e) 34%, var(--color-bg));
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-success, #22c55e) 55%, transparent);
+  }
+  100% {
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
+.attachment-name {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.attachment-name-content {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.attachment-row-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs, 4px);
+  font-size: 11px;
+  color: var(--color-text-muted);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.attachment-type,
+.attachment-scope {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.attachment-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 32px;
+}
+
+/* Empty state */
+.attachments-grid-empty {
+  opacity: 0.6;
+  background: var(--color-bg);
+}
+
+.empty-attachment-row {
+  display: grid;
+  grid-template-columns: 36px 2fr 0.5fr;
+  gap: var(--space-sm);
+  padding: var(--space-xs) var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+  min-height: 32px;
+}
+
+/* Row view icon affordance */
+.row-icon-view {
+  opacity: 0.4;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  color: var(--color-text-muted);
+}
+
+.attachment-row:hover .row-icon-view {
+  opacity: 0.9;
+  transform: translateX(1px);
+}
+
+.attachment-row:hover .attachment-name div:last-child {
+  text-decoration: underline;
+}
+
+/* Responsive: stack on smaller screens */
+@media (max-width: 768px) {
+  .attachments-grid:has(.attachment-preview) {
+    grid-template-columns: 1fr;
+  }
+  
+  .attachments-grid:has(.attachment-preview) .attachment-preview {
+    order: -1;
+  }
+}
+
+.attachments-empty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  color: var(--color-text-muted);
+  font-style: italic;
+  text-align: center;
+  justify-content: center;
+  background: var(--color-bg);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+/* Data mini tables: match popup Excel/CSV table look */
+.mini-table-item {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+  background: var(--color-card);
+}
+
+.mini-table-item-header {
+  padding: 8px 12px;
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.mini-table-title {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.mini-table-preview {
+  overflow: auto;
+  padding: 8px;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.mini-table-preview::-webkit-scrollbar {
+  display: none; /* Chrome/Safari/Edge */
+  width: 0;
+  height: 0;
+}
+
+.mini-preview-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 12px;
+}
+
+.mini-preview-table th,
+.mini-preview-table td {
+  padding: 6px 8px;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  min-width: 120px;
+  max-width: 250px;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+.mini-preview-table th {
+  background: var(--color-bg);
+  font-weight: 600;
+}
+
+.mini-table-empty {
+  padding: 6px 8px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.attachment-item {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.attachment-item:hover {
+  border-color: var(--color-accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.attachment-item.selected {
+  border-color: var(--color-accent);
+  background: var(--color-accent-bg, color-mix(in oklab, var(--color-accent), white 90%));
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.attachment-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.attachment-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-xs);
+}
+
+/* Legacy card-style attachment name - not used in grid layout */
+.attachment-item .attachment-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--color-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 200px;
+}
+
+.attachment-size {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+}
+
+.attachment-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.scope-control,
+.section-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.scope-label,
+.section-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.scope-dropdown,
+.section-dropdown {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 12px;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 120px;
+}
+
+.scope-dropdown:focus,
+.section-dropdown:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--color-accent), white 20%);
+}
+
+.remove-attachment-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+  background: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.remove-attachment-btn:hover {
+  background: var(--color-danger-bg, #fef2f2);
+  border-color: var(--color-danger, #ef4444);
+  color: var(--color-danger, #ef4444);
+}
+
+.remove-attachment-btn:active {
+  transform: scale(0.95);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .attachment-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-sm);
+  }
+  
+  .scope-control,
+  .section-control {
+    justify-content: space-between;
+  }
+  
+  .remove-attachment-btn {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+}

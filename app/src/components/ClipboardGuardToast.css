@@ -1,0 +1,129 @@
+.clipboard-guard-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 350px;
+  background: var(--color-card);
+  border: var(--border-panel) solid var(--color-card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card, 0 8px 24px rgba(0, 0, 0, 0.18));
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  z-index: 1000;
+  animation: slideInRight 0.3s ease-out;
+}
+
+.toast-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1rem 0.75rem 1rem;
+  border-bottom: var(--border-panel) solid var(--color-card-border);
+}
+
+.toast-icon {
+  color: var(--color-warn);
+  flex-shrink: 0;
+}
+
+.toast-message {
+  flex: 1;
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-button);
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.toast-close:hover {
+  background: var(--color-card-hover);
+  color: var(--color-text);
+}
+
+.toast-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem 1rem 1rem;
+}
+
+.toast-actions .btn {
+  min-width: 0;
+  flex: 0 0 auto;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-button);
+}
+
+.clear-btn {
+  background-color: var(--color-card-hover);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.clear-btn:hover {
+  background-color: var(--color-bg-muted);
+  border-color: var(--color-text-muted);
+  transform: translateY(-1px);
+}
+
+.continue-btn {
+  background-color: var(--color-accent);
+  color: var(--color-accent-contrast);
+  border-color: var(--color-accent);
+}
+
+.continue-btn:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-1px);
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.clipboard-guard-toast.closing {
+  animation: slideOutRight 0.3s ease-in;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .clipboard-guard-toast {
+    width: calc(100vw - 40px);
+    right: 20px;
+    left: 20px;
+  }
+  
+  .toast-actions {
+    flex-direction: column;
+  }
+}

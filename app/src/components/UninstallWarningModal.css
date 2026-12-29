@@ -1,0 +1,210 @@
+/* UninstallWarningModal.css */
+.uninstall-warning-modal .data-list {
+  margin: var(--space-md) 0;
+  padding: var(--space-md);
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+.uninstall-warning-modal .data-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.uninstall-warning-modal .data-item:last-child {
+  margin-bottom: 0;
+}
+
+.uninstall-warning-modal .warning-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+  font-size: 14px;
+  margin-top: var(--space-md);
+}
+
+.uninstall-warning-modal .uninstall-status-box {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  margin-top: var(--space-md);
+}
+
+.uninstall-warning-modal .uninstall-status-warning {
+  background: color-mix(in oklab, var(--color-warning) 12%, var(--color-card));
+  border: 1px solid color-mix(in oklab, var(--color-warning) 28%, transparent);
+  color: var(--color-warning);
+}
+
+.uninstall-warning-modal .uninstall-status-error {
+  background: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  color: var(--color-error);
+}
+
+.uninstall-warning-modal .license-transfer-section {
+  margin: var(--space-lg) 0;
+  padding: var(--space-md);
+  background: linear-gradient(135deg, var(--color-primary) 0%, color-mix(in oklab, var(--color-primary) 95%, var(--color-bg)) 100%);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+
+.uninstall-warning-modal .license-transfer-prompt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  color: var(--color-accent-contrast);
+}
+
+.uninstall-warning-modal .license-transfer-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in oklab, var(--color-accent-contrast) 18%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.uninstall-warning-modal .license-transfer-content h4 {
+  margin: 0 0 var(--space-xs) 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.uninstall-warning-modal .license-transfer-content p {
+  margin: 0 0 var(--space-md) 0;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.uninstall-warning-modal .license-transfer-actions {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.uninstall-warning-modal .license-transfer-actions .btn {
+  background: color-mix(in oklab, var(--color-accent-contrast) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--color-accent-contrast) 22%, transparent);
+  color: var(--color-accent-contrast);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.uninstall-warning-modal .license-transfer-actions .btn:hover {
+  background: color-mix(in oklab, var(--color-accent-contrast) 20%, transparent);
+  border-color: color-mix(in oklab, var(--color-accent-contrast) 32%, transparent);
+}
+
+.uninstall-warning-modal .license-transfer-actions .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.uninstall-warning-modal .license-transfer-actions .btn-primary {
+  background: color-mix(in oklab, var(--color-accent-contrast) 18%, transparent);
+  border-color: color-mix(in oklab, var(--color-accent-contrast) 30%, transparent);
+}
+
+.uninstall-warning-modal .license-transfer-actions .btn-primary:hover {
+  background: color-mix(in oklab, var(--color-accent-contrast) 26%, transparent);
+  border-color: color-mix(in oklab, var(--color-accent-contrast) 40%, transparent);
+}
+
+.uninstall-warning-modal .uninstall-paths {
+  margin: var(--space-md) 0 0 0;
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-subtle);
+}
+
+.uninstall-warning-modal .uninstall-paths > summary {
+  cursor: pointer;
+  color: var(--color-text);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.uninstall-warning-modal .uninstall-paths-meta {
+  margin-top: var(--space-sm);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.uninstall-warning-modal .uninstall-paths ul {
+  margin: var(--space-sm) 0 0 18px;
+  padding: 0;
+}
+
+.uninstall-warning-modal .uninstall-paths li {
+  margin: 6px 0;
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.uninstall-warning-modal .mono {
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);
+  color: var(--color-text);
+}
+
+.uninstall-warning-modal .uninstall-ack {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.uninstall-warning-modal .uninstall-ack input {
+  margin-top: 2px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .uninstall-warning-modal .license-transfer-prompt {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .uninstall-warning-modal .license-transfer-icon {
+    margin: 0 auto var(--space-sm);
+  }
+  
+  .uninstall-warning-modal .license-transfer-actions {
+    justify-content: center;
+  }
+  
+  .uninstall-warning-modal .data-list {
+    padding: var(--space-sm);
+  }
+  
+  .uninstall-warning-modal .data-item {
+    font-size: 13px;
+  }
+}

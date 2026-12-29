@@ -1,0 +1,40 @@
+{
+  "name": "localscribe",
+  "license": "Apache-2.0",
+  "private": true,
+  "workspaces": [
+    "app",
+    "packages/*",
+    "packages/*/*"
+  ],
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "tokens:build": "tsx packages/ui/tokens/build.ts",
+    "tokens:verify": "tsx scripts/verify_tokens.ts",
+    "predev": "pnpm -w tokens:build",
+    "test:e2e": "pnpm -C app test:e2e",
+    "test:e2e:ui": "pnpm -C app test:e2e:ui",
+    "test:e2e:headed": "pnpm -C app test:e2e:headed",
+    "test:e2e:debug": "pnpm -C app test:e2e:debug",
+    "test:unit:frontend": "pnpm --dir app exec vitest run src/tests --globals",
+    "test:unit:backend:smoke": "python -m pytest -q packages/attachments/server/test_normalize.py packages/attachments/server/test_security.py",
+    "check:deps:lockfile": "pnpm install --frozen-lockfile --ignore-scripts",
+    "check:deps:audit": "pnpm audit --prod --audit-level=high",
+    "report:licenses": "pnpm licenses list --json > licenses/licenses.report.json",
+    "report:sbom": "pnpm dlx @cyclonedx/cdxgen -t pnpm -o licenses/sbom.cdx.json",
+    "release:check-version": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/release-check.ps1",
+    "smoke:bundle:win": "pnpm -C app tauri:build:win",
+    "smoke:bundle:mac": "pnpm -C app tauri:build:mac",
+    "prebundle:check": "pnpm -w test:unit:frontend && pnpm -w test:unit:backend:smoke && pnpm -w check:deps:lockfile"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.5"
+  },
+  "pnpm": {
+    "overrides": {
+      "dompurify": "^3.3.2",
+      "@remix-run/router": "^1.23.2",
+      "jspdf": "^4.2.0"
+    }
+  }
+}

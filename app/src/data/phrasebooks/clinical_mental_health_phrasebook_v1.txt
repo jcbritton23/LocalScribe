@@ -1,0 +1,702 @@
+﻿# LocalScribe Clinical Mental Health Phrasebook v1
+# Format: one term per line.
+# Category headers begin with ## for human readability.
+
+## Core terms from current default terminology library (aliases + canonical)
+## Core single-word anchors (kept near top so they survive hotword trimming)
+therapy
+treatment
+intervention
+cognitive
+behavioral
+behavioural
+behavior
+behaviour
+dialectical
+acceptance
+commitment
+exposure
+response
+prevention
+
+## High-frequency single-word anchors (global)
+session
+progress
+assessment
+plan
+goals
+objective
+followup
+follow-up
+reports
+reported
+endorses
+denies
+discussed
+reviewed
+assessed
+noted
+observed
+presents
+appears
+stable
+improved
+worsening
+patient
+client
+caregiver
+family
+school
+work
+symptoms
+symptom
+history
+diagnosis
+diagnoses
+impression
+prescription
+medication
+medications
+within
+normal
+limits
+needed
+related
+complains
+biological
+psychological
+social
+environmental
+biopsychosocial
+adherence
+dosage
+effects
+sleep
+appetite
+energy
+concentration
+attention
+memory
+insight
+judgment
+orientation
+mood
+affect
+speech
+thought
+content
+process
+perception
+anxiety
+depression
+trauma
+psychosis
+bipolar
+insomnia
+suicidal
+homicidal
+ideation
+intent
+means
+attempt
+safety
+crisis
+risk
+protective
+factors
+grounding
+mindfulness
+coping
+reframing
+validation
+psychoeducation
+regulation
+prevention
+status
+post
+discharge
+year
+old
+rule
+workup
+present
+illness
+known
+drug
+allergies
+
+SI
+Suicidal ideation
+HI
+Homicidal ideation
+NSSI
+Non-suicidal self-injury
+SIB
+Self-injurious behavior
+AVH
+Auditory and/or visual hallucinations
+CBT
+Cognitive Behavioral Therapy
+DBT
+Dialectical Behavior Therapy
+ACT
+Acceptance and Commitment Therapy
+MI
+Motivational Interviewing
+ERP
+Exposure and Response Prevention
+TF-CBT
+Trauma-Focused Cognitive Behavioral Therapy
+MSE
+Mental Status Examination
+Treatment
+Treatment plan
+Diagnosis
+Follow-up
+PHI
+Protected Health Information
+Within normal limits
+PCP
+Primary care provider
+ER
+Emergency department
+ED
+Emergency department
+As needed
+Medications
+History
+with
+without
+related to
+complains of
+symptoms
+biological
+psychological
+psychological
+social
+environmental
+biopsychosocial
+patient
+client
+year old
+history of
+status post
+discharge
+because
+impression
+prescription
+symptom
+No known drug allergies
+ADLs
+Activities of daily living
+MDD
+Major Depressive Disorder
+GAD
+Generalized Anxiety Disorder
+PTSD
+Post-Traumatic Stress Disorder
+ADHD
+Attention-Deficit/Hyperactivity Disorder
+SUD
+Substance Use Disorder
+DMDD
+Disruptive Mood Dysregulation Disorder
+OCD
+Obsessive-Compulsive Disorder
+ODD
+Oppositional Defiant Disorder
+ASD
+Autism Spectrum Disorder
+AUD
+Alcohol Use Disorder
+rule out
+due to
+disorder
+signs and symptoms
+complicated by
+secondary to
+as evidenced by
+as evidenced by
+workup
+History of Present Illness
+
+## Risk and safety
+passive SI
+active SI
+suicidal intent
+suicidal plan
+suicidal means
+suicidal behavior
+suicide attempt
+aborted attempt
+interrupted attempt
+self-harm
+self-harm behavior
+self-injury
+self-injurious behavior
+cutting
+burning
+overdose
+ligature
+homicidal ideation
+homicidal thoughts
+violent ideation
+threat assessment
+duty to warn
+duty to protect
+Tarasoff
+safety planning
+safety plan
+means restriction
+lethal means
+protective factors
+risk factors
+acute risk
+chronic risk
+imminent risk
+low risk
+moderate risk
+high risk
+high-risk
+safety maintained
+C-SSRS
+Columbia Suicide Severity Rating Scale
+988
+crisis line
+mobile crisis
+involuntary hold
+psychiatric hospitalization
+
+## Diagnoses and common specifiers
+major depressive disorder
+persistent depressive disorder
+dysthymia
+bipolar I disorder
+bipolar II disorder
+cyclothymic disorder
+generalized anxiety disorder
+panic disorder
+social anxiety disorder
+agoraphobia
+specific phobia
+obsessive-compulsive disorder
+body dysmorphic disorder
+body dysmorphia
+illness anxiety disorder
+somatic symptom disorder
+post-traumatic stress disorder
+acute stress disorder
+adjustment disorder
+prolonged grief disorder
+attention-deficit/hyperactivity disorder
+oppositional defiant disorder
+conduct disorder
+autism spectrum disorder
+intellectual disability
+specific learning disorder
+insomnia disorder
+nightmare disorder
+substance use disorder
+alcohol use disorder
+opioid use disorder
+cannabis use disorder
+stimulant use disorder
+substance dependence
+schizophrenia
+schizoaffective disorder
+delusional disorder
+brief psychotic disorder
+borderline personality disorder
+avoidant personality disorder
+obsessive-compulsive personality disorder
+unspecified anxiety disorder
+unspecified depressive disorder
+with anxious distress
+with psychotic features
+with mixed features
+in partial remission
+in full remission
+
+## Common psychiatric medications
+sertraline
+fluoxetine
+escitalopram
+citalopram
+paroxetine
+fluvoxamine
+venlafaxine
+desvenlafaxine
+duloxetine
+bupropion
+mirtazapine
+trazodone
+buspirone
+hydroxyzine
+propranolol
+prazosin
+lamotrigine
+lithium
+valproate
+divalproex
+carbamazepine
+oxcarbazepine
+quetiapine
+risperidone
+olanzapine
+aripiprazole
+ziprasidone
+lurasidone
+clozapine
+haloperidol
+chlorpromazine
+benztropine
+clonidine
+guanfacine
+guanfacine ER
+guanfacine
+atomoxetine
+methylphenidate
+amphetamine
+lisdexamfetamine
+lorazepam
+clonazepam
+alprazolam
+diazepam
+zolpidem
+melatonin
+naltrexone
+acamprosate
+buprenorphine
+methadone
+naloxone
+
+## Interventions and therapy process words
+psychoeducation
+self-care
+boundaries
+resilience
+coping mechanisms
+behavioral activation
+exposure hierarchy
+response prevention
+cognitive restructuring
+thought record
+automatic thoughts
+core beliefs
+mindfulness
+grounding
+distress tolerance
+emotion regulation
+interpersonal effectiveness
+values clarification
+motivational interviewing
+decisional balance
+harm reduction
+relapse prevention
+problem-solving
+sleep hygiene
+coping skills
+assertiveness training
+parent management training
+family systems
+trauma-informed care
+stabilization
+crisis intervention
+supportive therapy
+reflective listening
+validation
+normalization
+reframing
+collaborative treatment planning
+shared decision-making
+addressed
+identified
+explored
+processed
+challenged
+collaborated
+reflected
+validated
+monitored
+redirected
+
+## MSE and clinical exam language
+appearance
+behavior
+psychomotor
+eye contact
+speech
+mood
+affect
+thought process
+thought content
+perception
+hallucinations
+delusions
+paranoia
+obsessions
+compulsions
+orientation
+oriented x3
+oriented x 3
+oriented times three
+oriented by three
+attention
+concentration
+memory
+insight
+judgment
+impulse control
+fund of knowledge
+abstraction
+linear
+goal-directed
+tangential
+circumstantial
+flight of ideas
+perseverative
+disorganized
+loosening of associations
+constricted affect
+blunted affect
+flat affect
+labile affect
+eudhymic
+dysphoric
+dysthymic
+euphoric
+anxious
+irritable
+apathetic
+withdrawn
+cooperative
+guarded
+agitated
+lethargic
+hyperactive
+pressured
+coherent
+slurred
+monotone
+articulate
+circumlocutory
+alert
+confused
+impaired memory
+distractible
+poor concentration
+limited insight
+intact insight
+impaired judgment
+poor judgment
+fair judgment
+good judgment
+
+## Emotions and symptom words
+anxious
+overwhelmed
+stressed
+stress
+depressed
+sad
+hopeless
+helpless
+worthless
+guilty
+ashamed
+angry
+irritable
+frustrated
+restless
+fearful
+panicky
+numb
+detached
+tearful
+lonely
+burned out
+burnout
+fatigued
+hypervigilant
+triggered
+ruminating
+intrusive thoughts
+nightmares
+flashbacks
+avoidance
+anhedonia
+amotivation
+low energy
+poor appetite
+increased appetite
+insomnia
+hypersomnia
+despondent
+elated
+codependency
+
+## Patient and client language
+patient reports
+client reports
+client reported
+patient endorses
+client endorses
+patient denies
+client denies
+patient states
+client states
+caregiver reports
+parent reports
+teacher reports
+collateral information
+functional impairment
+activities of daily living
+instrumental activities of daily living
+occupational functioning
+academic functioning
+social functioning
+family conflict
+peer conflict
+housing instability
+financial stressors
+legal stressors
+engaged in
+increased
+decreased
+
+## Common intro and transition words
+today
+currently
+recently
+initially
+subsequently
+overall
+however
+therefore
+moreover
+furthermore
+meanwhile
+notably
+specifically
+additionally
+regarding
+in summary
+at this time
+over the past week
+over the past month
+since last visit
+in session
+outside session
+per patient
+per client
+per caregiver
+
+## School psychology words
+IEP
+Individualized Education Program
+504 plan
+MTSS
+RTI
+special education
+general education
+accommodations
+modifications
+behavior intervention plan
+BIP
+functional behavior assessment
+FBA
+manifestation determination
+eligibility meeting
+school refusal
+school avoidance
+attendance concerns
+truancy
+classroom behavior
+on-task behavior
+off-task behavior
+executive functioning
+working memory
+processing speed
+reading fluency
+math fluency
+written expression
+
+## Neuropsych and psych testing words
+neuropsychological evaluation
+psychological evaluation
+cognitive assessment
+validity testing
+effort testing
+performance validity
+symptom validity
+premorbid functioning
+processing speed
+working memory
+verbal comprehension
+perceptual reasoning
+fluid reasoning
+executive function
+inhibition
+set shifting
+cognitive flexibility
+attention span
+sustained attention
+selective attention
+visual memory
+verbal memory
+learning curve
+recognition memory
+immediate recall
+delayed recall
+percentile
+standard score
+scaled score
+T-score
+base rate
+confidence interval
+
+## Common test names and abbreviations
+WAIS
+WAIS-IV
+WAIS-V
+WAIS-5
+WISC
+WISC-V
+WPPSI
+D-KEFS
+NEPSY
+NEPSY-II
+WMS
+WMS-IV
+RBANS
+RAVLT
+CVLT
+TOMM
+MMPI
+MMPI-2
+MMPI-2-RF
+PAI
+MCMI
+BASC
+BASC-3
+Conners
+Conners 4
+BRIEF
+BRIEF-2
+Vineland
+Vineland-3
+ABAS
+ABAS-3
+ADOS
+ADOS-2
+ADI-R
+SRS
+SRS-2
+CARS
+CARS-2
+PHQ-9
+GAD-7
+PCL-5
+Y-BOCS
+MDQ
+ASRS

@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "module": "ESNext",
+    "jsx": "react-jsx",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "lib": ["ES2021", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "skipLibCheck": true,
+    "baseUrl": ".",
+    "paths": {}
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts"],
+  "exclude": [
+    "src/tests/**",
+    "src/**/__tests__/**",
+    "src/**/_archive/**",
+    "src/scripts/**",
+    "src/windows/PromptLab.tsx",
+    "src/prompting/test-buildPrompt.ts",
+    "src/prompting/test-registry.ts",
+    "src/prompting/testLookup.ts",
+    "src/test-drag-drop.tsx"
+  ]
+}
+
+
+

@@ -1,0 +1,149 @@
+Privacy Policy
+Effective Date: December 29, 2026
+
+John Britton ("LocalScribe," "we," "us") provides the LocalScribe desktop application and related websites and services, if any (together, the "Services"). This Privacy Policy explains what information we collect, how we use it, and the choices you have.
+
+Contact: support@localscribe.co; localscribe.co/contact
+Website: www.localscribe.co
+
+1) Definitions
+Clinical Content means information you enter, dictate, record, or attach in LocalScribe for care documentation, including note text, template fields populated with client information, transcripts, uploaded attachments such as PDFs, dictation audio, session recordings, and derived text created from those materials.
+
+Generated Output means text or documents produced by LocalScribe in response to your inputs, for example drafted notes, summaries, letters, or other generated text. Generated Output may incorporate or reflect Clinical Content.
+
+Administrative Data means information needed to operate the Services that is not Clinical Content, such as support contact information you choose to provide, app version information, and standard network information such as IP address.
+
+2) Summary: local-first design and data flow
+LocalScribe is designed for local-first operation. Clinical drafting, transcription, attachment processing, and generation are designed to run on your device using local components, including locally run models where applicable.
+
+We do not automatically transmit Clinical Content or Generated Output to our servers. LocalScribe is not designed to upload Clinical Content or Generated Output to cloud inference services during normal use.
+
+We do not use Clinical Content, Generated Output, or local usage data to train AI models.
+
+We may process limited Administrative Data over the internet as needed to provide updates, respond to support requests, operate the website, or deliver other non-clinical app functions.
+
+3) Information we collect
+A) Clinical Content and Generated Output
+LocalScribe processes Clinical Content and produces Generated Output within the app. Clinical Content and Generated Output are intended to remain on your device, subject to the actions and settings you choose, such as exports you create or external links you open.
+
+B) Attachments, recordings, and transcripts
+Attachments such as PDFs, dictation audio, and session recordings are processed locally on your device. Derived text, such as transcripts or extracted document text, is generated locally.
+
+C) App settings and preferences
+LocalScribe stores essential application configuration locally on your device, such as settings and privacy preferences.
+
+D) Audit logging and troubleshooting logs
+LocalScribe may maintain audit logs and troubleshooting logs on your device to support integrity, traceability, security review, and debugging.
+
+Log contents. These logs are designed to record app events and operational data, such as feature actions, error codes, and security-relevant events, and are designed to exclude the contents of Clinical Content and Generated Output.
+
+Encryption and storage. Audit and troubleshooting logs are stored locally on your device. LocalScribe encrypts its audit log. Ordinary troubleshooting logs are not separately encrypted by LocalScribe; they are protected only by your device's own security, such as disk encryption if you have it turned on.
+
+Controls. You can manage logging behavior in Settings where those controls are available. Disabling or limiting logs may reduce traceability and supportability.
+
+E) Optional usage statistics
+If you opt in, LocalScribe records privacy-safe usage and performance statistics locally on your device, such as feature usage counts and timing metrics. When enabled, these usage statistics persist locally until you clear them.
+
+Usage statistics are designed to be PHI-free and are designed not to include the contents of Clinical Content or Generated Output.
+
+F) Support and communications
+If you contact us through support@localscribe.co or the form at localscribe.co/contact, we may receive the information you choose to provide, such as your email address and PHI-free technical details. Do not send Clinical Content, Generated Output, or other PHI in support requests.
+
+G) Standard network information
+When the app or website makes a network request, standard technical information may be processed as part of that connection, such as IP address and basic device or software metadata. This can occur with software update checks, user-initiated external links, website usage, or downloading optional components such as local model files.
+
+4) How we use information
+We use information to:
+
+- provide and operate the Services
+- store your preferences and settings
+- maintain auditability, integrity, and troubleshooting capability
+- provide customer support
+- improve reliability and performance, for example by analyzing usage statistics only if you opt in, or by reviewing PHI-free troubleshooting material you voluntarily provide
+
+We do not use Clinical Content or Generated Output for advertising purposes.
+
+We do not use Clinical Content, Generated Output, or local usage data to train AI models.
+
+5) Airgap mode and network access
+LocalScribe includes an Airgap mode setting designed to block external network connections during sensitive workflows, such as drafting, dictation or recording, transcription, and attachment processing.
+
+Connections to local device services, for example localhost components, may continue to operate to support on-device processing.
+
+When internet access is allowed, LocalScribe may still perform non-clinical network actions such as checking for software updates, opening user-requested external links, or downloading optional local components if you choose to do so.
+
+6) What does and does not leave your device
+Clinical Content and Generated Output. LocalScribe does not automatically transmit Clinical Content or Generated Output to our servers. The main way we would receive Clinical Content or Generated Output is if you manually and voluntarily share it with us outside of the app's core functionality, for example by pasting content into an email.
+
+Audit and troubleshooting logs. LocalScribe does not automatically upload audit logs or troubleshooting logs to our servers.
+
+Exceptions you control. If you export files, choose a save location, open external links, or use third-party systems, those actions may involve third parties under their own terms.
+
+Administrative Data. Limited Administrative Data may be processed by us or service providers to provide support, updates, website operations, and related non-clinical functions.
+
+Crashes and diagnostics. LocalScribe is designed so that it does not automatically upload Clinical Content or Generated Output as part of crash handling. If we ever introduce an optional crash-reporting feature that transmits data off-device, it will be opt-in and designed to exclude Clinical Content and Generated Output.
+
+7) Data storage, retention, and temporary files
+A) Local storage
+LocalScribe stores certain information locally on your device, including application settings and privacy preferences, audit logs and troubleshooting logs where enabled, and optional usage statistics if you enable them.
+
+Sensitive secrets, such as app credentials or tokens where applicable, may be stored using your operating system's secure credential storage, for example Keychain or Credential Manager.
+
+B) Session state and purge behavior
+LocalScribe is designed to keep sensitive session materials, such as temporary attachment copies, dictation buffers, session recordings, and derived transcripts, in a session state and to remove them when you close the note or session or close the app. Some features, such as reading tables in PDFs and converting audio, briefly write working files that may contain Clinical Content to a private folder on your device. LocalScribe is designed to delete these files after use and to clear any leftovers, for example after a crash, the next time it starts.
+
+C) Retention
+Retention periods for local logs and related local records may vary by configuration and settings.
+
+D) Exports and encryption
+When you export documents, you control where they are saved. If you enable encrypted PDF export, LocalScribe will apply encryption to the exported PDF.
+
+To complete certain exports, including encrypted PDF export, LocalScribe may create temporary working files on your device and then delete them automatically.
+
+8) Sharing and disclosure
+We do not sell your Clinical Content or Generated Output.
+
+We may share limited Administrative Data only in the following circumstances:
+
+- service providers used to operate non-clinical functions of the Services
+- legal and safety situations where disclosure is required by law or reasonably necessary to protect rights, safety, or security
+- business transfers, such as a merger, acquisition, or asset sale
+
+9) Your choices and controls
+You can:
+
+- manage privacy and usage options in Settings > Privacy
+- manage logging options in Settings where available
+- clear or purge local data using in-app cleanup controls where available
+- uninstall the app; LocalScribe performs best-effort cleanup of local app data and locally stored app secrets where supported by your operating system
+
+10) Privacy rights
+Depending on where you live, you may have rights regarding Administrative Data, such as the right to request access, correction, or deletion.
+
+To make a request, contact us at support@localscribe.co or through the form at localscribe.co/contact and include enough information for us to understand and respond to your request. We may need to retain certain Administrative Data for legal, fraud-prevention, security, or recordkeeping purposes.
+
+If you are a California resident, you may have rights under the California Consumer Privacy Act (CCPA/CPRA). If you are in the European Economic Area (EEA), United Kingdom, or Switzerland, you may have rights under GDPR, including the right to object to or restrict certain processing. Where applicable, we process Administrative Data to provide the Services and to comply with legal obligations.
+
+11) Children's privacy
+LocalScribe is not directed to children under 13, and we do not knowingly collect personal information from children under 13.
+
+12) Security
+We use reasonable safeguards designed to protect information handled by the Services. No method of storage or transmission is 100% secure, and you remain responsible for maintaining the security of your device and accounts.
+
+13) HIPAA and Business Associate Agreements (BAAs)
+LocalScribe is a local-first software tool and does not provide medical or clinical services. Your use of LocalScribe may involve information that is protected under HIPAA or other laws.
+
+LocalScribe is designed for local processing, and Clinical Content and Generated Output are not intended to be transmitted to, accessed by, or stored on our servers during normal use. Because of this design, we do not offer Business Associate Agreements (BAAs).
+
+You remain responsible for determining whether your use of LocalScribe fits your legal, ethical, and organizational requirements, and for securing your local device and environment accordingly.
+
+14) International users
+If you access the Services from outside the United States, Administrative Data may be processed in the United States or other locations where we or our service providers operate.
+
+15) Changes to this Privacy Policy
+We may update this Privacy Policy from time to time. The "Effective Date" above shows when it was last updated. If we make material changes, we may provide notice through the website and/or an in-app notice at or before the change takes effect.
+
+16) Contact
+Questions or requests: support@localscribe.co or localscribe.co/contact
+
+Important: Do not include Protected Health Information (PHI), patient details, Clinical Content, or Generated Output in emails or support requests to us. We only require PHI-free technical details or Administrative Data to assist you.

@@ -1,0 +1,17 @@
+[[permission]]
+identifier = "allow-llm-commands"
+description = "Allows LLM-related commands for model loading and inference."
+commands.allow = [
+    "scan_models",
+    "load_llm_model",
+    "run_llm",
+    "cancel_llm_run",
+    "delete_model",
+    "list_gpu_devices",
+    "get_system_hardware_info",
+    "get_engine_status",
+    "restart_engine",
+    "reload_model_with_engine",
+    "read_picture_with_model",
+    "cancel_picture_reading"
+]

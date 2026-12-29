@@ -1,0 +1,8 @@
+.grouped-select {
+  width: 100%;
+}
+
+/* Override the default Select styles for grouped items if needed */
+.grouped-select .select-item {
+  /* Add any group-specific styling here if needed */
+}

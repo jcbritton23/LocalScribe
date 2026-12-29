@@ -1,0 +1,15 @@
+[[permission]]
+identifier = "allow-local-http"
+description = "Grant network scope for services on this device"
+
+[[permission.scope.allow]]
+url = "http://localhost:*"
+
+[[permission.scope.allow]]
+url = "https://localhost:*"
+
+[[permission.scope.allow]]
+url = "http://127.0.0.1:*"
+
+[[permission.scope.allow]]
+url = "https://127.0.0.1:*"

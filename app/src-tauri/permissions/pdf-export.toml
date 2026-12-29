@@ -1,0 +1,6 @@
+[[permission]]
+identifier = "allow-pdf-export"
+description = "Allows encrypted PDF export using qpdf."
+commands.allow = [
+    "encrypt_pdf_with_qpdf"
+]

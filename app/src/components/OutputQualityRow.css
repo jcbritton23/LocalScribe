@@ -1,0 +1,84 @@
+/* Output Quality Row Component */
+.output-quality-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-panel);
+  border: var(--border-panel) solid rgba(0, 0, 0, 0.1);
+}
+
+.quality-indicator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.quality-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+.quality-label {
+  font-weight: 500;
+  color: var(--color-text);
+  font-size: 14px;
+}
+
+.details-button {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-accent);
+  color: white;
+  border: none;
+  border-radius: var(--radius-button);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+  transition: all var(--motion-base) var(--ease-standard);
+}
+
+.details-button:hover {
+  background-color: var(--btn-bg-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.details-button:active {
+  background-color: var(--btn-bg-active);
+  transform: translateY(0);
+  transition-timing-function: var(--ease-press);
+}
+
+.details-button:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--color-accent), white 20%);
+  outline-offset: 2px;
+}
+
+/* Status-specific colors */
+.output-quality-row[data-status="ready"] .quality-dot {
+  background-color: var(--color-ok);
+}
+
+.output-quality-row[data-status="warnings"] .quality-dot {
+  background-color: var(--color-warn);
+}
+
+.output-quality-row[data-status="issues"] .quality-dot {
+  background-color: var(--color-error);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .output-quality-row {
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: stretch;
+  }
+  
+  .details-button {
+    width: 100%;
+  }
+}
