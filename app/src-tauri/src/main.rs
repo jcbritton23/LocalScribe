@@ -888,6 +888,8 @@ fn resolve_tesseract_for_attachments(app: &tauri::AppHandle) -> Option<PathBuf> 
         &[
             "app/bin/tesseract/mac-universal/tesseract",
             "bin/tesseract/mac-universal/tesseract",
+            "app/bin/tesseract/win-x64/tesseract.exe",
+            "bin/tesseract/win-x64/tesseract.exe",
         ],
     )
 }

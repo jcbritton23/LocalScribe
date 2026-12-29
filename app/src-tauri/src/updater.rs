@@ -115,7 +115,7 @@ impl UpdaterManager {
 
     #[cfg(target_os = "windows")]
     async fn open_windows_store_page(&self) -> Result<(), String> {
-        let store_uri = "ms-windows-store://pdp/?productid=9NRFNHTPSDBL";
+        let store_uri = "ms-windows-store://pdp/?productid=9N4MJ1CPJ3X6";
 
         use std::process::Command;
 
